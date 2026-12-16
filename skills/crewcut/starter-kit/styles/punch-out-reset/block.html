@@ -1,0 +1,64 @@
+<!--
+  CrewCut starter style "punch-out-reset" (camera): demo scene.
+  The move lives in camera.js (CrewCam.punchOut). The demo opens punched in (as after a punch-in-hook)
+  and resets to the wide framing on the new idea with a hard cut (duration 0).
+  Needs compositions/backdrop.html and assets/camera/punch-out-reset.js (tools/style_demo.py copies both).
+-->
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #0b0c0e;
+    }
+    #por-cam {
+      position: absolute;
+      inset: 0;
+    }
+  </style>
+  <div
+    id="root"
+    data-composition-id="punch-out-reset"
+    data-width="1080"
+    data-height="1920"
+    data-composition-variables='[
+      {"id":"at","type":"number","label":"Reset on (s, the new idea)","default":1.5,"min":0,"step":0.01,"unit":"s"},
+      {"id":"from","type":"number","label":"Punched scale it leaves","default":1.1,"min":1,"max":1.4,"step":0.01},
+      {"id":"to","type":"number","label":"Scale it lands on","default":1,"min":1,"max":1.4,"step":0.01},
+      {"id":"duration","type":"number","label":"Duration (0 = hard cut, 0.1 = eased)","default":0,"min":0,"max":0.1,"step":0.01,"unit":"s"},
+      {"id":"origin_x","type":"number","label":"Face point x","default":0.5,"min":0,"max":1,"step":0.01},
+      {"id":"origin_y","type":"number","label":"Face point y","default":0.36,"min":0,"max":1,"step":0.01}
+    ]'
+  >
+    <div id="por-cam" data-layout-allow-overflow>
+      <div
+        id="por-footage"
+        data-composition-id="backdrop"
+        data-composition-src="compositions/backdrop.html"
+        data-start="0"
+        data-duration="60"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+    </div>
+  </div>
+  <script src="assets/camera/punch-out-reset.js"></script>
+  <script>
+    (function () {
+      const v = window.__hyperframes.getVariables();
+      const tl = gsap.timeline({ paused: true });
+      const origin = Number(v.origin_x) * 100 + "% " + Number(v.origin_y) * 100 + "%";
+      // Demo only: the scene opens already punched in, as it would after a punch-in-hook.
+      tl.fromTo("#por-cam", { scale: Number(v.from), transformOrigin: origin }, { scale: Number(v.from), transformOrigin: origin, duration: 0 }, 0);
+      window.CrewCam.punchOut(tl, "#por-cam", Number(v.at), {
+        from: Number(v.from),
+        to: Number(v.to),
+        duration: Number(v.duration),
+        originX: Number(v.origin_x),
+        originY: Number(v.origin_y),
+      });
+      window.__timelines["punch-out-reset"] = tl;
+    })();
+  </script>
+</template>

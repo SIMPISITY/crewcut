@@ -1,0 +1,69 @@
+<!--
+  CrewCut starter style "lens-iris" (transition).
+  A circular iris centred on the face point closes to black on the cut and opens again on the next shot
+  (9 frames in all: about 4.5 closing, 4.5 opening), with a soft 6 px edge. The scene sits over the cut:
+  mount it so that host start + cut_at = the cut on the edit timeline.
+-->
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    #li-iris {
+      --li-r: 2400;
+      position: absolute;
+      inset: 0;
+      background: var(--colour);
+      -webkit-mask-image: radial-gradient(
+        circle at calc(var(--cx) * 100%) calc(var(--cy) * 100%),
+        transparent calc(var(--li-r) * 1px),
+        #000 calc(var(--li-r) * 1px + var(--feather) * 1px)
+      );
+      mask-image: radial-gradient(
+        circle at calc(var(--cx) * 100%) calc(var(--cy) * 100%),
+        transparent calc(var(--li-r) * 1px),
+        #000 calc(var(--li-r) * 1px + var(--feather) * 1px)
+      );
+      opacity: 0;
+    }
+  </style>
+  <div
+    id="root"
+    data-composition-id="lens-iris"
+    data-width="1080"
+    data-height="1920"
+    data-composition-variables='[
+      {"id":"cut_at","type":"number","label":"Cut at (s from the host start)","default":0.4,"min":0.2,"step":0.001,"unit":"s"},
+      {"id":"frames","type":"number","label":"Frames in all (8 to 10)","default":9,"min":8,"max":10,"step":1},
+      {"id":"fps","type":"number","label":"Edit frame rate","default":30,"min":24,"max":60,"step":1},
+      {"id":"cx","type":"number","label":"Centre x (the face point)","default":0.5,"min":0,"max":1,"step":0.01},
+      {"id":"cy","type":"number","label":"Centre y (the face point)","default":0.36,"min":0,"max":1,"step":0.01},
+      {"id":"feather","type":"number","label":"Edge softness (px)","default":6,"min":0,"max":40,"step":1},
+      {"id":"colour","type":"color","label":"Colour","default":"#000000"}
+    ]'
+  >
+    <div id="li-iris" data-layout-ignore></div>
+  </div>
+  <script>
+    (function () {
+      const v = window.__hyperframes.getVariables();
+      const tl = gsap.timeline({ paused: true });
+      const f = 1 / Number(v.fps || 30);
+      const cut = Number(v.cut_at);
+      const half = (Number(v.frames) * f) / 2;
+      // Radius that clears the farthest corner from the centre.
+      const cx = Number(v.cx) * 1080;
+      const cy = Number(v.cy) * 1920;
+      const far = Math.ceil(
+        Math.max(Math.hypot(cx, cy), Math.hypot(1080 - cx, cy), Math.hypot(cx, 1920 - cy), Math.hypot(1080 - cx, 1920 - cy)) + Number(v.feather) + 4,
+      );
+      tl.fromTo("#li-iris", { opacity: 0 }, { opacity: 1, duration: 0, immediateRender: false }, cut - half);
+      tl.fromTo("#li-iris", { "--li-r": far }, { "--li-r": 0, duration: half, ease: "power2.in", immediateRender: false }, cut - half);
+      tl.fromTo("#li-iris", { "--li-r": 0 }, { "--li-r": far, duration: half, ease: "power2.out", immediateRender: false }, cut);
+      tl.fromTo("#li-iris", { opacity: 1 }, { opacity: 0, duration: 0, immediateRender: false }, cut + half);
+      window.__timelines["lens-iris"] = tl;
+    })();
+  </script>
+</template>

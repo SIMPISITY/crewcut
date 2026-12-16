@@ -1,0 +1,19 @@
+{
+  "id": "cta-end-card",
+  "name": "CTA end card",
+  "kind": "visual",
+  "description": "The closing call to action: a soft dark gradient rises from the bottom while the face stays visible, a small lead line, the big call and an optional small line blur in one after another and hold at least 1.5 s to the end. No logo by default.",
+  "fires": "On the last line of the video, when it asks for an action (follow for part 2, comment a word, save this). Once, at the end; captions stop while it holds.",
+  "params": { "y": 0.64, "scrim": 0.72, "lead_px": 48, "main_px": 150, "sub_px": 38, "in_s": 0.2, "stagger_s": 0.12, "hold_s": 1.5, "colour": "#ffffff", "accent": "#ffffff", "logo": "" },
+  "files": { "block": "block.html", "demo": "demo.mp4", "thumb": "thumb.jpg" },
+  "source": "starter",
+  "added": "2026-11-27",
+  "version": 1,
+  "use": "Copy block.html to compositions/cta-end-card.html and mount it on the last spoken line (data-composition-id=\"cta-end-card\", data-track-kind=\"graphics\", data-start = that line's start minus at, data-duration to the end of the video, which must give at least at + 0.6 + 1.5 s) with data-variable-values lead, main and sub in the speaker's words; set logo only when the brief asks for one. Hold the last frame of the A-roll under it and end the captions before it lands.",
+  "demo": {
+    "duration": 3.2,
+    "mount": { "values": { "at": 0.6 } },
+    "thumb_at": 2.6,
+    "frames_at": [0.4, 0.8, 1.1, 2.9]
+  }
+}

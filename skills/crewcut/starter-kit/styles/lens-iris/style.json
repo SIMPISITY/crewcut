@@ -1,0 +1,23 @@
+{
+  "id": "lens-iris",
+  "name": "Lens iris",
+  "kind": "transition",
+  "description": "A circular iris centred on the face point closes to black on the cut and opens on the next shot, 9 frames in all, power2 in and out, soft 6 px edge.",
+  "fires": "Once or twice in a video at a clear change of place, time or chapter (a before and after, the story jumps). Never on a jump cut inside one sentence.",
+  "params": { "frames": 9, "fps": 30, "cx": 0.5, "cy": 0.36, "feather": 6, "ease_close": "power2.in", "ease_open": "power2.out", "colour": "#000000" },
+  "files": { "block": "block.html", "demo": "demo.mp4", "thumb": "thumb.jpg" },
+  "source": "starter",
+  "added": "2026-11-27",
+  "version": 1,
+  "use": "Copy block.html to compositions/lens-iris.html and mount a host over the cut (data-composition-id=\"lens-iris\", data-track-kind=\"graphics\", data-start = cut - 0.4, data-duration 0.8, above the A-roll and graphics, under the captions) with data-variable-values { \"cut_at\": 0.4, \"cx\": <face x>, \"cy\": <face y> } from the face boxes of the outgoing shot. A soft whoosh about 12 dB under the voice, no music hit needed.",
+  "demo": {
+    "duration": 3,
+    "footage": [
+      { "start": 0, "duration": 1.5 },
+      { "start": 1.5, "duration": 1.5, "values": { "framing": 1.18 } }
+    ],
+    "mount": { "start": 1.1, "duration": 0.8, "values": { "cut_at": 0.4 } },
+    "thumb_at": 1.46,
+    "frames_at": [1.4, 1.46, 1.53, 1.6]
+  }
+}

@@ -1,0 +1,61 @@
+<!--
+  CrewCut starter style "punch-in-hook" (camera): demo scene.
+  The move itself lives in camera.js (CrewCam.punchIn). This scene shows it on the demo backdrop:
+  the footage sits in an untimed wrapper (#pih-cam) and the wrapper is pushed in, never the footage.
+  Needs compositions/backdrop.html and assets/camera/punch-in-hook.js (tools/style_demo.py copies both).
+-->
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #0b0c0e;
+    }
+    #pih-cam {
+      position: absolute;
+      inset: 0;
+    }
+  </style>
+  <div
+    id="root"
+    data-composition-id="punch-in-hook"
+    data-width="1080"
+    data-height="1920"
+    data-composition-variables='[
+      {"id":"at","type":"number","label":"Push on (s, the first word of the hook)","default":0.7,"min":0,"step":0.01,"unit":"s"},
+      {"id":"scale","type":"number","label":"Scale","default":1.1,"min":1.08,"max":1.12,"step":0.01},
+      {"id":"duration","type":"number","label":"Duration","default":0.12,"min":0.1,"max":0.14,"step":0.01,"unit":"s"},
+      {"id":"ease","type":"string","label":"Ease","default":"power3.out"},
+      {"id":"origin_x","type":"number","label":"Face point x","default":0.5,"min":0,"max":1,"step":0.01},
+      {"id":"origin_y","type":"number","label":"Face point y","default":0.36,"min":0,"max":1,"step":0.01}
+    ]'
+  >
+    <div id="pih-cam" data-layout-allow-overflow>
+      <div
+        id="pih-footage"
+        data-composition-id="backdrop"
+        data-composition-src="compositions/backdrop.html"
+        data-start="0"
+        data-duration="60"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+    </div>
+  </div>
+  <script src="assets/camera/punch-in-hook.js"></script>
+  <script>
+    (function () {
+      const v = window.__hyperframes.getVariables();
+      const tl = gsap.timeline({ paused: true });
+      window.CrewCam.punchIn(tl, "#pih-cam", Number(v.at), {
+        scale: Number(v.scale),
+        duration: Number(v.duration),
+        ease: String(v.ease || "power3.out"),
+        originX: Number(v.origin_x),
+        originY: Number(v.origin_y),
+      });
+      window.__timelines["punch-in-hook"] = tl;
+    })();
+  </script>
+</template>

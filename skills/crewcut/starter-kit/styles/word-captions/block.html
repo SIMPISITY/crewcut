@@ -1,0 +1,88 @@
+<!--
+  CrewCut starter style "word-captions" (caption).
+  One word at a time, white, capitals, Montserrat Black, centred, the word's centre at y 0.57 of the frame,
+  size 0.035 of the frame height, soft shadow. Each word pops in place (scale 0.92 to 1 over 3 frames) and never
+  moves after landing; it shows until the next word starts (or briefly after it is said when a pause follows).
+  Every word is a timed element written in this file (HyperFrames "keep it editable"): tools/hf_captions.py
+  builds compositions/captions.html from a faster-whisper words list using this file as the template.
+  Template contract for hf_captions.py: the word clips sit between the caption-words markers; the first one is
+  the pattern (id, data-start, data-duration, a --fit value and one element with data-caption-text).
+-->
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    #wc-track {
+      position: absolute;
+      inset: 0;
+    }
+    .wc-word {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: calc(var(--y) * 100%);
+      height: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .wc-text {
+      display: inline-block;
+      font-family: "Montserrat", sans-serif;
+      font-weight: var(--weight);
+      font-size: calc(var(--size) * 1920px * var(--fit, 1));
+      line-height: 1;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      color: var(--colour);
+      text-shadow: 0 2px 4px rgba(0, 0, 0, calc(var(--shadow) * 0.9)), 0 5px 20px rgba(0, 0, 0, var(--shadow));
+    }
+  </style>
+  <div
+    id="root"
+    data-composition-id="word-captions"
+    data-width="1080"
+    data-height="1920"
+    data-composition-variables='[
+      {"id":"colour","type":"color","label":"Colour","default":"#ffffff"},
+      {"id":"y","type":"number","label":"Word centre y (frame fraction)","default":0.57,"min":0.5,"max":0.75,"step":0.005},
+      {"id":"size","type":"number","label":"Size (frame height fraction)","default":0.035,"min":0.025,"max":0.05,"step":0.001},
+      {"id":"weight","type":"number","label":"Weight (900 is bundled)","default":900,"min":700,"max":900,"step":100},
+      {"id":"shadow","type":"number","label":"Shadow strength","default":0.45,"min":0,"max":0.8,"step":0.05},
+      {"id":"pop_scale","type":"number","label":"Pop from scale","default":0.92,"min":0.85,"max":1,"step":0.01},
+      {"id":"pop_frames","type":"number","label":"Pop length (frames)","default":3,"min":1,"max":5,"step":1},
+      {"id":"fps","type":"number","label":"Edit frame rate","default":30,"min":24,"max":60,"step":1}
+    ]'
+  >
+    <div id="wc-track" data-caption-track>
+      <!-- caption-words:start -->
+      <span id="cap-0001" class="clip wc-word" data-start="0.2" data-duration="0.333" style="--fit:1"><span class="wc-text" data-caption-text>THIS</span></span>
+      <span id="cap-0002" class="clip wc-word" data-start="0.533" data-duration="0.2" style="--fit:1"><span class="wc-text" data-caption-text>IS</span></span>
+      <span id="cap-0003" class="clip wc-word" data-start="0.733" data-duration="0.3" style="--fit:1"><span class="wc-text" data-caption-text>HOW</span></span>
+      <span id="cap-0004" class="clip wc-word" data-start="1.033" data-duration="0.2" style="--fit:1"><span class="wc-text" data-caption-text>I</span></span>
+      <span id="cap-0005" class="clip wc-word" data-start="1.233" data-duration="0.4" style="--fit:1"><span class="wc-text" data-caption-text>EDIT</span></span>
+      <span id="cap-0006" class="clip wc-word" data-start="1.633" data-duration="0.4" style="--fit:1"><span class="wc-text" data-caption-text>EVERY</span></span>
+      <span id="cap-0007" class="clip wc-word" data-start="2.033" data-duration="0.5" style="--fit:1"><span class="wc-text" data-caption-text>REEL</span></span>
+      <span id="cap-0008" class="clip wc-word" data-start="2.533" data-duration="0.233" style="--fit:1"><span class="wc-text" data-caption-text>IN</span></span>
+      <span id="cap-0009" class="clip wc-word" data-start="2.767" data-duration="0.733" style="--fit:1"><span class="wc-text" data-caption-text>2026</span></span>
+      <!-- caption-words:end -->
+    </div>
+  </div>
+  <script>
+    (function () {
+      const v = window.__hyperframes.getVariables();
+      const tl = gsap.timeline({ paused: true });
+      const from = Number(v.pop_scale);
+      const dur = Number(v.pop_frames) / Number(v.fps || 30);
+      // Each word pops on its own data-start (read from the clip, so a retime in the HyperFrames app carries the pop).
+      document.querySelectorAll("#wc-track > .wc-word").forEach(function (word) {
+        const t = Number(word.getAttribute("data-start"));
+        tl.fromTo(word.querySelector(".wc-text"), { scale: from }, { scale: 1, duration: dur, ease: "power2.out", immediateRender: false }, t);
+      });
+      window.__timelines["word-captions"] = tl;
+    })();
+  </script>
+</template>

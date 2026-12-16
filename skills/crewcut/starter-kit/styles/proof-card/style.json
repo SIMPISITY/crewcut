@@ -1,0 +1,19 @@
+{
+  "id": "proof-card",
+  "name": "Proof card",
+  "kind": "visual",
+  "description": "A white rounded card with a stat or a screenshot and a one-line label; slides up 40 px with a fade in 0.32 s, sits still with a soft shadow, leaves with a 0.16 s fade.",
+  "fires": "When a number, result or screenshot is said (a stat, a review, a dashboard). It lands on that word and leaves when the idea ends, usually 2 to 4 s later. Only numbers that were said or are in the brief.",
+  "params": { "y": 0.69, "width": 0.62, "slide_px": 40, "in_s": 0.32, "out_s": 0.16, "stat_px": 124, "label_px": 36, "radius_px": 34, "card": "#ffffff", "ink": "#111214", "label_colour": "#55585e" },
+  "files": { "block": "block.html", "demo": "demo.mp4", "thumb": "thumb.jpg" },
+  "source": "starter",
+  "added": "2026-11-27",
+  "version": 1,
+  "use": "Copy block.html to compositions/proof-card.html and mount a host per card (data-composition-id=\"proof-card\", data-composition-src, data-track-kind=\"graphics\", data-start on the spoken number minus at, data-duration = life) with data-variable-values for stat or image, label, at and life. Keep it under the captions (y 0.62 to 0.75) or move it above the head, never on the face; add a soft whoosh about 12 dB under the voice.",
+  "demo": {
+    "duration": 3.5,
+    "mount": { "values": { "at": 0.5, "life": 3.3 } },
+    "thumb_at": 1.6,
+    "frames_at": [0.55, 0.65, 1.6, 3.25]
+  }
+}

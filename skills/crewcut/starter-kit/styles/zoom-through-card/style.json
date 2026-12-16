@@ -1,0 +1,59 @@
+{
+  "id": "zoom-through-card",
+  "name": "Zoom through a card",
+  "kind": "transition",
+  "description": "A white word card lands above the head and holds; over the last 8 frames before the cut the camera pushes through it (card and word grow with power3.in, drift to the centre and soften), its fill rises over the last two frames, covers the cut frame and clears onto the next shot in 3 frames: 11 frames for the push.",
+  "fires": "When the line names the next part (step 2, the result, part two) and the next shot starts it. Once or twice in a video, only where a cut follows the word within about 1.5 s.",
+  "params": {
+    "frames_before": 8,
+    "frames_after": 3,
+    "fps": 30,
+    "y": 0.2,
+    "size": 0.05,
+    "card_in_s": 0.25,
+    "ease": "power3.in",
+    "card": "#ffffff",
+    "ink": "#111214"
+  },
+  "files": {
+    "block": "block.html",
+    "demo": "demo.mp4",
+    "thumb": "thumb.jpg"
+  },
+  "source": "starter",
+  "added": "2026-11-27",
+  "version": 1,
+  "use": "Copy block.html to compositions/zoom-through-card.html and mount a host that starts on the spoken word minus card_at and ends 0.3 s after the cut (data-composition-id=\"zoom-through-card\", data-track-kind=\"graphics\", above the A-roll, under the captions) with data-variable-values text, card_at and cut_at (the cut minus the host start). Give the push a soft whoosh about 12 dB under the voice, timed to end on the cut.",
+  "demo": {
+    "duration": 3.5,
+    "footage": [
+      {
+        "start": 0,
+        "duration": 2
+      },
+      {
+        "start": 2,
+        "duration": 1.5,
+        "values": {
+          "framing": 1.18
+        }
+      }
+    ],
+    "mount": {
+      "start": 0.6,
+      "duration": 1.8,
+      "values": {
+        "card_at": 0.2,
+        "cut_at": 1.4
+      }
+    },
+    "thumb_at": 1.2,
+    "frames_at": [
+      1.2,
+      1.86,
+      1.93,
+      2.0,
+      2.06
+    ]
+  }
+}

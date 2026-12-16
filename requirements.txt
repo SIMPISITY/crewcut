@@ -1,0 +1,19 @@
+# CrewCut engine tools (skills/crewcut/tools). Install with: python -m pip install -r requirements.txt
+# Python 3.10 or newer. Only Pillow is needed for the core review loop; the rest switch on optional tools.
+
+# crew.py notes: draws each review note onto its frame (required)
+Pillow>=10.0
+
+# Style Lens (lens.py): frame analysis, camera moves, colour (optional)
+numpy>=1.26
+# Style Lens (lens.py): frame decoding and analysis (optional; use opencv-python-headless on a server)
+opencv-python>=4.8
+# Style Lens (lens.py): cut detection, needs the 0.7 API (optional)
+scenedetect>=0.7
+# Style Lens links and Trend Radar (lens.py, radar.py): reading public video pages (optional)
+yt-dlp>=2024.8.6
+# Style Lens transcripts with word timings (lens.py); runs on the CPU, a CUDA GPU is used when present (optional)
+faster-whisper>=1.0
+
+# Sound pass (soundpass.py) uses earshot in its own virtual environment under HOME/tools/earshot,
+# so it is not listed here.

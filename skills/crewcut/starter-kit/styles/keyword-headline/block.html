@@ -1,0 +1,102 @@
+<!--
+  CrewCut starter style "keyword-headline" (text).
+  The key word of the line, above the head: a small lead-in, the HUGE keyword (it lands on the spoken word),
+  a small follow-up. Each tier blurs in (8 px to 0, 0.18 s) with no movement, then the whole headline holds still
+  and leaves with a short fade or on the cut. Centred in the top band (default centre y 0.183, under 0.25 so it
+  stays above the head). Every text, colour, size and time is a variable.
+-->
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    #kh-stack {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: calc(var(--y) * 100%);
+      height: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+    .kh-line {
+      font-family: "Montserrat", sans-serif;
+      font-weight: 700;
+      font-size: calc(var(--line-size) * 1920px);
+      line-height: 1.12;
+      color: var(--colour);
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.35), 0 6px 22px rgba(0, 0, 0, 0.3);
+      white-space: nowrap;
+      opacity: 0;
+    }
+    #kh-keyword {
+      font-weight: 900;
+      font-size: calc(var(--keyword-size) * 1920px * var(--kh-fit, 1));
+      line-height: 1.02;
+      letter-spacing: -0.01em;
+      text-transform: uppercase;
+      color: var(--keyword-colour);
+      margin: 4px 0 6px;
+    }
+  </style>
+  <div
+    id="root"
+    data-composition-id="keyword-headline"
+    data-width="1080"
+    data-height="1920"
+    data-composition-variables='[
+      {"id":"lead","type":"string","label":"Lead-in (small, may be empty)","default":"you need","maxLength":28},
+      {"id":"keyword","type":"string","label":"Keyword (said in the line)","default":"consistency","maxLength":16},
+      {"id":"follow","type":"string","label":"Follow-up (small, may be empty)","default":"not motivation","maxLength":28},
+      {"id":"lead_at","type":"number","label":"Lead-in at (s)","default":0.3,"min":0,"step":0.01,"unit":"s"},
+      {"id":"keyword_at","type":"number","label":"Keyword at (s, on the spoken word)","default":0.62,"min":0,"step":0.01,"unit":"s"},
+      {"id":"follow_at","type":"number","label":"Follow-up at (s)","default":1.05,"min":0,"step":0.01,"unit":"s"},
+      {"id":"life","type":"number","label":"Leaves at (s)","default":3.2,"min":0.5,"step":0.05,"unit":"s"},
+      {"id":"exit","type":"enum","label":"Exit","default":"fade","options":[{"value":"fade","label":"Short fade"},{"value":"cut","label":"On the cut (host ends)"}]},
+      {"id":"y","type":"number","label":"Centre y (frame fraction, above the head)","default":0.183,"min":0.12,"max":0.3,"step":0.001},
+      {"id":"keyword_size","type":"number","label":"Keyword size (frame height fraction)","default":0.06,"min":0.04,"max":0.09,"step":0.001},
+      {"id":"line_size","type":"number","label":"Lead and follow size (frame height fraction)","default":0.024,"min":0.016,"max":0.035,"step":0.001},
+      {"id":"max_width","type":"number","label":"Keyword max width (frame width fraction)","default":0.78,"min":0.5,"max":0.84,"step":0.01},
+      {"id":"colour","type":"color","label":"Lead and follow colour","default":"#ffffff"},
+      {"id":"keyword_colour","type":"color","label":"Keyword colour (the one accent)","default":"#ffffff"}
+    ]'
+  >
+    <div id="kh-stack">
+      <div id="kh-lead" class="kh-line" data-var-text="lead">you need</div>
+      <div id="kh-keyword" class="kh-line" data-var-text="keyword">consistency</div>
+      <div id="kh-follow" class="kh-line" data-var-text="follow">not motivation</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const v = window.__hyperframes.getVariables();
+      const tl = gsap.timeline({ paused: true });
+      // Fit the keyword to the max width once, from its length (Montserrat Black capitals average about 0.76 em).
+      const word = String(v.keyword || "");
+      const sizePx = Number(v.keyword_size) * 1920;
+      const maxPx = Number(v.max_width) * 1080;
+      const est = Math.max(1, word.length) * sizePx * 0.76;
+      document.querySelector("#kh-keyword").style.setProperty("--kh-fit", String(Math.min(1, maxPx / est)));
+      if (!v.lead) document.querySelector("#kh-lead").style.display = "none";
+      if (!v.follow) document.querySelector("#kh-follow").style.display = "none";
+      const tiers = [
+        ["#kh-lead", Number(v.lead_at)],
+        ["#kh-keyword", Number(v.keyword_at)],
+        ["#kh-follow", Number(v.follow_at)],
+      ];
+      for (const [sel, at] of tiers) {
+        tl.fromTo(sel, { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power3.out" }, at);
+      }
+      const life = Number(v.life);
+      if (v.exit !== "cut") {
+        tl.fromTo("#kh-stack", { opacity: 1 }, { opacity: 0, duration: 0.15, ease: "power2.in", immediateRender: false }, life - 0.15);
+      }
+      window.__timelines["keyword-headline"] = tl;
+    })();
+  </script>
+</template>

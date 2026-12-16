@@ -1,0 +1,160 @@
+<!--
+  CrewCut demo backdrop: a stand-in for talking-head footage (no real people, no media).
+  Dark studio gradient, two soft background lights, a neutral head-and-shoulders silhouette, soft vignette.
+  Face point (between the eyes) sits at x 0.50, y 0.36 of the frame.
+  Variables:
+    framing       number  static scale of the shot around the face point (1 = wide, 1.18 = a closer framing for cuts)
+    subject_path  string  JSON [[t, fx, fy], ...]: the silhouette's face point over time (frame fractions), for face-follow demos
+-->
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #0b0c0e;
+    }
+    #bd-frame {
+      position: absolute;
+      inset: 0;
+      transform-origin: 50% 36%;
+      transform: scale(var(--framing, 1));
+    }
+    #bd-ground {
+      position: absolute;
+      left: -12%;
+      top: -12%;
+      right: -12%;
+      bottom: -12%;
+      background: radial-gradient(ellipse 60% 42% at 50% 36%, #3b3e45 0%, #26282d 46%, #141518 80%, #0b0c0e 100%);
+    }
+    .bd-soft {
+      position: absolute;
+      top: 13%;
+      width: 17%;
+      height: 52%;
+      border-radius: 60px;
+      background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(255, 248, 236, 0.13) 0%, rgba(255, 248, 236, 0.05) 45%, rgba(255, 248, 236, 0) 72%);
+    }
+    #bd-soft-l {
+      left: 4%;
+    }
+    #bd-soft-r {
+      right: 4%;
+    }
+    #bd-floor {
+      position: absolute;
+      left: -12%;
+      right: -12%;
+      top: 66%;
+      bottom: -12%;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.32) 22%, rgba(0, 0, 0, 0.5) 100%);
+    }
+    #bd-glow {
+      position: absolute;
+      left: 50%;
+      top: 36%;
+      width: 1000px;
+      height: 1000px;
+      margin: -500px 0 0 -500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 242, 226, 0.1) 0%, rgba(255, 242, 226, 0) 64%);
+    }
+    #bd-subject {
+      position: absolute;
+      inset: 0;
+    }
+    #bd-torso {
+      position: absolute;
+      left: 50%;
+      width: 940px;
+      margin-left: -470px;
+      top: 986px;
+      height: 1180px;
+      border-radius: 44% 44% 0 0 / 16% 16% 0 0;
+      background: linear-gradient(180deg, #5b6069 0%, #474b53 38%, #33363c 100%);
+      box-shadow: inset 0 14px 30px rgba(255, 255, 255, 0.05);
+    }
+    #bd-neck {
+      position: absolute;
+      left: 50%;
+      width: 156px;
+      margin-left: -78px;
+      top: 846px;
+      height: 190px;
+      border-radius: 0 0 60px 60px;
+      background: linear-gradient(180deg, #4a4e56 0%, #52565e 100%);
+    }
+    #bd-head {
+      position: absolute;
+      left: 50%;
+      width: 336px;
+      margin-left: -168px;
+      top: 486px;
+      height: 424px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse 78% 70% at 42% 36%, #6d727b 0%, #555961 62%, #484c53 100%);
+      box-shadow: inset -12px -8px 26px rgba(0, 0, 0, 0.18), inset 10px 6px 22px rgba(255, 255, 255, 0.04);
+    }
+    #bd-vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 78% 62% at 50% 42%, rgba(0, 0, 0, 0) 52%, rgba(0, 0, 0, 0.58) 100%);
+    }
+  </style>
+  <div
+    id="root"
+    data-composition-id="backdrop"
+    data-width="1080"
+    data-height="1920"
+    data-layout-ignore
+    data-composition-variables='[
+      {"id":"framing","type":"number","label":"Framing (scale around the face)","default":1,"min":1,"max":1.6,"step":0.01},
+      {"id":"subject_path","type":"string","label":"Face path JSON [[t,fx,fy],...]","default":"[]"}
+    ]'
+  >
+    <div id="bd-frame">
+      <div id="bd-ground"></div>
+      <div id="bd-glow"></div>
+      <div id="bd-soft-l" class="bd-soft"></div>
+      <div id="bd-soft-r" class="bd-soft"></div>
+      <div id="bd-floor"></div>
+      <div id="bd-subject">
+        <div id="bd-torso"></div>
+        <div id="bd-neck"></div>
+        <div id="bd-head"></div>
+      </div>
+    </div>
+    <div id="bd-vignette"></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const hf = window.__hyperframes;
+      const v = hf && hf.getVariables ? hf.getVariables() : {};
+      let path = [];
+      try {
+        path = JSON.parse(v.subject_path || "[]");
+      } catch (e) {
+        path = [];
+      }
+      const W = 1080;
+      const H = 1920;
+      const xy = (p) => ({ x: (p[1] - 0.5) * W, y: (p[2] - 0.36) * H });
+      if (Array.isArray(path) && path.length > 0) {
+        tl.set("#bd-subject", xy(path[0]), 0);
+        for (let i = 1; i < path.length; i++) {
+          const a = path[i - 1];
+          const b = path[i];
+          tl.fromTo(
+            "#bd-subject",
+            xy(a),
+            Object.assign(xy(b), { duration: Math.max(0.01, b[0] - a[0]), ease: "sine.inOut", immediateRender: false }),
+            a[0],
+          );
+        }
+      }
+      window.__timelines["backdrop"] = tl;
+    })();
+  </script>
+</template>

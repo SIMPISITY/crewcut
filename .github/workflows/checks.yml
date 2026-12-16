@@ -1,0 +1,76 @@
+name: checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  privacy:
+    name: Nothing private in the repository
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Keys, private addresses, personal paths, emails
+        run: python scripts/check_public.py
+      - name: gitleaks over the whole history
+        run: docker run --rm -v "$PWD:/repo" zricethezav/gitleaks:v8.30.1 git /repo --no-banner --redact -v
+
+  lint:
+    name: Code parses
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Python
+        run: python -m compileall -q install.py scripts skills
+      - name: JavaScript
+        run: find skills -name '*.mjs' -o -name '*.js' | grep -v /vendor/ | xargs -n1 node --check
+      - name: JSON
+        run: find . -name '*.json' -not -path './.git/*' -print0 | xargs -0 -n1 python -c "import json,sys; json.load(open(sys.argv[1], encoding='utf-8'))"
+
+  install:
+    name: Install and run (${{ matrix.os }})
+    needs: [lint]
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: FFmpeg (Linux)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: FFmpeg (macOS)
+        if: runner.os == 'macOS'
+        run: brew install ffmpeg
+      - name: FFmpeg (Windows)
+        if: runner.os == 'Windows'
+        run: choco install ffmpeg -y --no-progress
+      - name: Install into a test profile
+        shell: bash
+        run: python install.py --profile "$RUNNER_TEMP/profile" --skills core
+        continue-on-error: true
+      - name: Smoke test (setup, doctor, project, studio, review)
+        shell: bash
+        run: python scripts/smoke_test.py --profile "$RUNNER_TEMP/profile"

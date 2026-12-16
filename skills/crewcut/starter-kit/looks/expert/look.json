@@ -1,0 +1,21 @@
+{
+  "id": "expert",
+  "name": "Expert",
+  "colour": "#2a9d8f",
+  "description": "A professional talking to camera: restrained, one still framing, optional bilingual word captions, clean faded text, grading first.",
+  "for": "professionals talking to camera",
+  "styles": ["punch-in-hook", "punch-out-reset", "word-captions", "keyword-headline", "build-up-list"],
+  "rules": [
+    { "style": "punch-in-hook", "when": "a single-piece zoom to 1.22 about every 30 s, only at a section start, never more than 4 framing changes in the whole video" },
+    { "style": "punch-out-reset", "when": "the piece after the 1.22 zoom: back to the one still framing at 1.14" },
+    { "style": "word-captions", "when": "every spoken word unless captions are added elsewhere (ask): one word at a time, optionally the spoken word over its translation, fading per line" },
+    { "style": "keyword-headline", "when": "each point opens: a big green number, a green title in Cairo and a small white second line in Bebas Neue, on the free side, fading in over 0.3 s" },
+    { "style": "build-up-list", "when": "the script counts signs or ranks items: a tracker or board fills each slot as it is said" }
+  ],
+  "captions": { "font": "Alexandria", "case": "upper", "words": 1, "colour": "#ffffff", "y": 0.54, "size": 0.035 },
+  "cuts": { "gap": 0.13, "keep_reaction": 1.0 },
+  "sound": { "voice_lufs": -21, "music_db_under_voice": -24, "sfx_db_under_voice": -14 },
+  "camera": { "punch_scale": 1.22, "max_changes_per_10s": 1 },
+  "notes": "Restraint reads as authority. Framing: ONE still framing at 1.14 for the whole video, a single 1.22 zoom about every 30 s, only at section starts, never more than 4 framing changes in all. B-roll is static with no push-in, and starts and ends on main-video cuts. Optional bilingual captions: the spoken word in Alexandria at about y 0.54 with its translation under it in Bebas Neue capitals at about y 0.585, white, centred, fill and soft shadow only (no border, glow or pop), each line fading in and out with hard swaps inside the line; pairs are matched by meaning and never touch. On-screen text in Cairo, a green accent of about #3DD670, minimal premium graphics; stock footage goes in a panel above the speaker, never over them. Cuts: no shot starts or ends on silence (pad 0.05 s in and 0.08 s out, so cuts.gap 0.13); speech may run at 1.08 to 1.10 speed if it still sounds natural. If someone off camera feeds lines, mouth-check every line and keep only the speaker's. Grading is the top priority: a starting point of warmth +8, tint +4, saturation +8, contrast +11, highlights -14, shadows +6 (editor slider units). Sound: a voice recorded close often already sits about -21 LUFS, so keep it; a quiet, upbeat instrumental about 24 dB under it with a 1.5 s fade; never reuse a track within one series; no loud sound effects. End on about 1 s of hold with a music fade; nothing on the face or hair; quiz and game formats start on the first item.",
+  "updated": "2026-12-16"
+}

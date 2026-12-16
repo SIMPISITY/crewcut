@@ -1,0 +1,42 @@
+{
+  "id": "whip-transition",
+  "name": "Whip transition",
+  "kind": "transition",
+  "description": "A directional whip across a cut in 7 frames: the outgoing shot accelerates sideways for 3 frames with a growing horizontal blur, the incoming shot arrives from the other side blurred and settles in 4; both scale to 1.25 at the peak so no edge shows.",
+  "fires": "Between two energetic beats that move in a direction (a list moving on, a before and after, a place change). Once or twice in a video, never between two takes of one sentence, never with a flash on the same cut.",
+  "params": {
+    "direction": "left",
+    "frames": 7,
+    "frames_before": 3,
+    "distance": 0.12,
+    "scale": 1.25,
+    "blur": 32,
+    "fps": 30
+  },
+  "files": {
+    "block": "block.html",
+    "camera": "camera.js",
+    "demo": "demo.mp4",
+    "thumb": "thumb.jpg"
+  },
+  "source": "starter",
+  "added": "2026-11-27",
+  "version": 1,
+  "use": "It moves the footage, so it runs on the A-roll wrappers in index.html, not as an overlay: copy camera.js to assets/camera/whip-transition.js and load it, paste the <svg> filter from block.html into index.html once, and call CrewCam.whip(tl, \"#cam-a03\", \"#cam-a04\", <cut time>, { direction: \"left\", baseScale: <current scale> }) before the root timeline is registered. The variable cut_at is the cut in this demo scene; pair it with a whoosh from the licensed library that peaks on the cut.",
+  "demo": {
+    "mode": "scene",
+    "duration": 3,
+    "mount": {
+      "values": {
+        "cut_at": 1.5
+      }
+    },
+    "thumb_at": 1.46,
+    "frames_at": [
+      1.43,
+      1.46,
+      1.5,
+      1.56
+    ]
+  }
+}

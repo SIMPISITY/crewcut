@@ -1,0 +1,18 @@
+{
+  "id": "playful",
+  "name": "Playful",
+  "colour": "#ff80b5",
+  "description": "Comedy skits and playful brands: wide frames, plain hard cuts, capital captions with the spoken word highlighted in pink.",
+  "for": "comedy skits and playful brands",
+  "styles": ["word-captions", "title-card"],
+  "rules": [
+    { "style": "word-captions", "when": "every spoken word; the word being said turns pink #FF80B5 while the rest of the line stays white" },
+    { "style": "title-card", "when": "the whole video: a title bar at the top in the brand's look; confirm the format and wording before editing" }
+  ],
+  "captions": { "font": "Montserrat Black", "case": "upper", "words": 3, "colour": "#ffffff", "y": 0.57, "size": 0.035 },
+  "cuts": { "gap": 0.2, "keep_reaction": 1.5 },
+  "sound": { "voice_lufs": -21, "music_db_under_voice": -24, "sfx_db_under_voice": -12 },
+  "camera": { "punch_scale": 1.0, "max_changes_per_10s": 0 },
+  "notes": "Organic short-form comedy: fast comic beats, kept pauses, nothing abrupt. Captions: heavy geometric capitals, white with a black outline, a few words per line with the spoken word in the accent colour (sample it from the brand's logo). Frames stay wide: desk and office skits keep the full raw frame for the whole video with no punch-ins; two-shots are never cropped so that faces are cut; a closer frame comes only as a cut to a clean single when that person's line should be featured. Cuts are plain hard cuts, with no zoom-settle or push. No music on desk-style update videos; a low bed works on other formats. keep_reaction 1.5 s gives comedy holds room; a wait meant to provoke stays long enough to read. Formats where people keep interrupting someone get a different time-stamp label per person (10:00 AM, 10:30 AM). Remove every off-camera instruction or fed line (the first of a phrase said twice is the feed), keep only the corrected attempt after a stutter, and on two-camera shoots use only the audio of the angle with the microphone. Every video keeps its call to action line; never end on a performer breaking character. Ask per video whether captions are translations or as spoken. The user's ear wins over the transcript.",
+  "updated": "2026-12-16"
+}

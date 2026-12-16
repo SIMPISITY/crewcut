@@ -1,0 +1,19 @@
+{
+  "id": "word-captions",
+  "name": "One-word captions",
+  "kind": "caption",
+  "description": "One word at a time, white capitals in Montserrat Black, centred at y 0.57 at 0.035 of the frame height with a soft shadow; each word pops from 0.92 to 1 over 3 frames and never moves after landing.",
+  "fires": "On every spoken word of the video (the default caption style), numbers written the way they are read. Off while a CTA end card holds; a brand name whose logo is on screen is not captioned.",
+  "params": { "font": "Montserrat", "weight": 900, "case": "upper", "colour": "#ffffff", "y": 0.57, "size": 0.035, "shadow": 0.45, "pop_scale": 0.92, "pop_frames": 3, "max_width": 0.82, "char_width": 0.74, "bridge_s": 0.6, "hold_s": 0.25, "last_hold_s": 0.4 },
+  "files": { "block": "block.html", "demo": "demo.mp4", "thumb": "thumb.jpg", "generator": "tools/hf_captions.py" },
+  "source": "starter",
+  "added": "2026-11-27",
+  "version": 1,
+  "use": "Run python tools/hf_captions.py <words.json> --style word-captions --out <edit>/compositions/captions.html (words from faster-whisper as [{\"w\",\"s\",\"e\"}] on the edit timeline), then paste the host line it prints into index.html (one captions host, data-track-kind=\"captions\", above every graphic). If the chin sits low on a shot, pass --y up to 0.62 rather than letting a word touch the face.",
+  "demo": {
+    "duration": 3.6,
+    "mount": { "start": 0, "duration": 3.6 },
+    "thumb_at": 1.4,
+    "frames_at": [0.2, 0.233, 1.4, 3.0]
+  }
+}

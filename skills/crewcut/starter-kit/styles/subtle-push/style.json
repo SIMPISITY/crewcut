@@ -1,0 +1,22 @@
+{
+  "id": "subtle-push",
+  "name": "Subtle push as a graphic lands",
+  "kind": "camera",
+  "description": "A slow +4 % push over 1.6 s (sine in and out) around the face point, starting as a graphic lands, so the frame breathes with it.",
+  "fires": "When a card, list or headline lands and the shot would otherwise sit still for 2 s or more. At most one push per graphic, never late in a shot, never on a hand-held shot.",
+  "params": { "from": 1, "to": 1.04, "duration": 1.6, "ease": "sine.inOut", "origin_x": 0.5, "origin_y": 0.36 },
+  "files": { "block": "block.html", "camera": "camera.js", "demo": "demo.mp4", "thumb": "thumb.jpg" },
+  "source": "starter",
+  "added": "2026-11-27",
+  "version": 1,
+  "use": "Load camera.js as assets/camera/subtle-push.js and call CrewCam.subtlePush(tl, \"#cam-a02\", <the graphic's landing time>, { from: <current scale>, to: <current scale + 0.04>, duration: 1.6 }) on the A-roll wrapper under the graphic. No sound of its own: the graphic carries the SFX.",
+  "demo": {
+    "duration": 4,
+    "mount": { "values": { "at": 0.8 } },
+    "with": [
+      { "style": "proof-card", "start": 0, "duration": 4, "values": { "at": 0.8, "life": 10, "stat": "+38%", "label": "watch time after the edit" } }
+    ],
+    "thumb_at": 2.6,
+    "frames_at": [0.6, 1.4, 2.0, 2.6]
+  }
+}

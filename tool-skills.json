@@ -1,0 +1,479 @@
+{
+  "version": 1,
+  "about": "Tool skills CrewCut can install from their original repositories, pinned to reviewed commits. Edit with scripts/pin_tool_skills.py.",
+  "sources": [
+    {
+      "repo": "heygen-com/hyperframes",
+      "ref": "638209cf14142f52139da30cbb12d32252cb8199",
+      "licence": "Apache-2.0",
+      "skills": {
+        "hyperframes": {
+          "tier": "core",
+          "path": "skills/hyperframes"
+        },
+        "hyperframes-cli": {
+          "tier": "core",
+          "path": "skills/hyperframes-cli"
+        },
+        "hyperframes-registry": {
+          "tier": "core",
+          "path": "skills/hyperframes-registry"
+        },
+        "media-use": {
+          "tier": "core",
+          "path": "skills/media-use"
+        },
+        "figma": {
+          "tier": "full",
+          "path": "skills/figma"
+        },
+        "remotion-to-hyperframes": {
+          "tier": "full",
+          "path": "skills/remotion-to-hyperframes"
+        },
+        "slideshow": {
+          "tier": "full",
+          "path": "skills/slideshow"
+        }
+      }
+    },
+    {
+      "repo": "kajisho5/ffmpeg-skill",
+      "ref": "041d3f3a8ef97c76a248ea68db72eff2271f3cf9",
+      "licence": "MIT",
+      "skills": {
+        "ffmpeg-skill": {
+          "tier": "core",
+          "path": "skills/ffmpeg-skill"
+        }
+      }
+    },
+    {
+      "repo": "Leonxlnx/earshot",
+      "ref": "7a7f7c5c70d4a763a1eca4b3666af7c77e313f97",
+      "licence": "MIT",
+      "skills": {
+        "earshot": {
+          "tier": "core",
+          "path": "skills/earshot"
+        },
+        "real-sound": {
+          "tier": "core",
+          "path": "skills/real-sound"
+        }
+      }
+    },
+    {
+      "repo": "daymade/claude-code-skills",
+      "ref": "664777b040f6e9007ce2b7c851eba8704f3c7b12",
+      "licence": "MIT",
+      "skills": {
+        "youtube-downloader": {
+          "tier": "core",
+          "path": "youtube-downloader"
+        }
+      }
+    },
+    {
+      "repo": "kurbaitaev/ghost-editor",
+      "ref": "3f0fd7dd32f78b1d75542fbc7d3ff9e673b5c130",
+      "licence": "MIT",
+      "skills": {
+        "ghost-editor": {
+          "tier": "full",
+          "path": ""
+        }
+      }
+    },
+    {
+      "repo": "iart-ai/tiktok-video-skills",
+      "ref": "51e1a78c4b9dd268fd2415e83a6db6d1892807e5",
+      "licence": "MIT",
+      "skills": {
+        "caption-animation": {
+          "tier": "core",
+          "path": "skills/caption-animation"
+        },
+        "short-form-video": {
+          "tier": "core",
+          "path": "skills/short-form-video"
+        },
+        "lower-thirds": {
+          "tier": "full",
+          "path": "skills/lower-thirds"
+        },
+        "countdown-video": {
+          "tier": "full",
+          "path": "skills/countdown-video"
+        }
+      }
+    },
+    {
+      "repo": "iart-ai/kinetic-typography-skills",
+      "ref": "d87bc83a5f143e6277738d6745b238aae408751d",
+      "licence": "MIT",
+      "skills": {
+        "kinetic-typography": {
+          "tier": "core",
+          "path": "skills/kinetic-typography"
+        }
+      }
+    },
+    {
+      "repo": "iart-ai/b-roll-skills",
+      "ref": "bcd56742a8a99edaa699a6f7bc5a45922a8ec567",
+      "licence": "MIT",
+      "skills": {
+        "talking-head-b-roll": {
+          "tier": "core",
+          "path": "skills/talking-head-b-roll"
+        }
+      }
+    },
+    {
+      "repo": "iart-ai/motion-design-skills",
+      "ref": "1af52293e16d104cf95e2f56f8b13b73a1e5d476",
+      "licence": "MIT",
+      "skills": {
+        "beat-sync-editing": {
+          "tier": "core",
+          "path": "skills/beat-sync-editing"
+        },
+        "after-effects": {
+          "tier": "full",
+          "path": "skills/after-effects"
+        },
+        "animation-principles": {
+          "tier": "full",
+          "path": "skills/animation-principles"
+        },
+        "color-motion": {
+          "tier": "full",
+          "path": "skills/color-motion"
+        },
+        "logo-animation": {
+          "tier": "full",
+          "path": "skills/logo-animation"
+        },
+        "motion-art-direction": {
+          "tier": "full",
+          "path": "skills/motion-art-direction"
+        },
+        "motion-background": {
+          "tier": "full",
+          "path": "skills/motion-background"
+        },
+        "remotion-video": {
+          "tier": "full",
+          "path": "skills/remotion-video"
+        },
+        "shot-composition": {
+          "tier": "full",
+          "path": "skills/shot-composition"
+        }
+      }
+    },
+    {
+      "repo": "iart-ai/web-animation-skills",
+      "ref": "4aeef54b92e68befcc13c78474921daffb879e81",
+      "licence": "MIT",
+      "skills": {
+        "60fps-animation": {
+          "tier": "full",
+          "path": "skills/60fps-animation"
+        },
+        "accessible-animation": {
+          "tier": "full",
+          "path": "skills/accessible-animation"
+        },
+        "ascii-animation": {
+          "tier": "full",
+          "path": "skills/ascii-animation"
+        },
+        "glassmorphism": {
+          "tier": "full",
+          "path": "skills/glassmorphism"
+        },
+        "gsap-web": {
+          "tier": "full",
+          "path": "skills/gsap-web"
+        },
+        "lottie-animation": {
+          "tier": "full",
+          "path": "skills/lottie-animation"
+        },
+        "micro-interaction": {
+          "tier": "full",
+          "path": "skills/micro-interaction"
+        },
+        "page-transition-animation": {
+          "tier": "full",
+          "path": "skills/page-transition-animation"
+        },
+        "svg-animation": {
+          "tier": "full",
+          "path": "skills/svg-animation"
+        }
+      }
+    },
+    {
+      "repo": "iart-ai/ad-video-skills",
+      "ref": "b4375b43d573c0a93257bcfbcdd907ce7d83be1d",
+      "licence": "MIT",
+      "skills": {
+        "ad-creative-video": {
+          "tier": "full",
+          "path": "skills/ad-creative-video"
+        },
+        "launch-video": {
+          "tier": "full",
+          "path": "skills/launch-video"
+        },
+        "testimonial-video": {
+          "tier": "full",
+          "path": "skills/testimonial-video"
+        }
+      }
+    },
+    {
+      "repo": "iart-ai/data-animation-skills",
+      "ref": "49b0d47ab08621292daaf61ef4074f8532b5535f",
+      "licence": "MIT",
+      "skills": {
+        "animated-infographic": {
+          "tier": "full",
+          "path": "skills/animated-infographic"
+        },
+        "chart-animation": {
+          "tier": "full",
+          "path": "skills/chart-animation"
+        },
+        "presentation-video": {
+          "tier": "full",
+          "path": "skills/presentation-video"
+        }
+      }
+    },
+    {
+      "repo": "iart-ai/youtube-video-skills",
+      "ref": "56115b5b31972e8cd63d9682ec90d7e06d991b86",
+      "licence": "MIT",
+      "skills": {
+        "audiogram": {
+          "tier": "full",
+          "path": "skills/audiogram"
+        },
+        "youtube-intro-outro": {
+          "tier": "full",
+          "path": "skills/youtube-intro-outro"
+        }
+      }
+    },
+    {
+      "repo": "iart-ai/freelance-motion-skills",
+      "ref": "fbee875e94fd2c8cbc499b7d259a1d228220516a",
+      "licence": "MIT",
+      "skills": {
+        "brand-motion-guidelines": {
+          "tier": "full",
+          "path": "skills/brand-motion-guidelines"
+        },
+        "client-revisions": {
+          "tier": "full",
+          "path": "skills/client-revisions"
+        },
+        "creative-brief": {
+          "tier": "full",
+          "path": "skills/creative-brief"
+        },
+        "motion-pricing": {
+          "tier": "full",
+          "path": "skills/motion-pricing"
+        },
+        "video-delivery-specs": {
+          "tier": "full",
+          "path": "skills/video-delivery-specs"
+        }
+      }
+    },
+    {
+      "repo": "iart-ai/explainer-video-skills",
+      "ref": "9daaea4699611882d85b250ac75a9ae28ffc399e",
+      "licence": "MIT",
+      "skills": {
+        "diagram-animation": {
+          "tier": "full",
+          "path": "skills/diagram-animation"
+        },
+        "explainer-video": {
+          "tier": "full",
+          "path": "skills/explainer-video"
+        },
+        "isometric-animation": {
+          "tier": "full",
+          "path": "skills/isometric-animation"
+        },
+        "whiteboard-animation": {
+          "tier": "full",
+          "path": "skills/whiteboard-animation"
+        },
+        "wrapped-video": {
+          "tier": "full",
+          "path": "skills/wrapped-video"
+        }
+      }
+    },
+    {
+      "repo": "iart-ai/javascript-animation-skills",
+      "ref": "096fc18e7db291ea4e00f124df5da370113156b6",
+      "licence": "MIT",
+      "skills": {
+        "javascript-animation": {
+          "tier": "full",
+          "path": "skills/javascript-animation"
+        },
+        "soundtrack": {
+          "tier": "full",
+          "path": "skills/soundtrack"
+        }
+      }
+    },
+    {
+      "repo": "iart-ai/manim-skills",
+      "ref": "94205f2533c999da05ea5061ca1eb14ad7e89179",
+      "licence": "MIT",
+      "skills": {
+        "manim": {
+          "tier": "full",
+          "path": "skills/manim"
+        }
+      }
+    },
+    {
+      "repo": "iart-ai/map-animation-skills",
+      "ref": "b612231d0c3b084dca47cc244c6802728d68d4c1",
+      "licence": "MIT",
+      "skills": {
+        "map-animation": {
+          "tier": "full",
+          "path": "skills/map-animation"
+        }
+      }
+    },
+    {
+      "repo": "iart-ai/webgl-animation-skills",
+      "ref": "e4430a8537dbc7427941ba717a6af4b5e9ca8d32",
+      "licence": "MIT",
+      "skills": {
+        "particle-system": {
+          "tier": "full",
+          "path": "skills/particle-system"
+        },
+        "shader-glsl": {
+          "tier": "full",
+          "path": "skills/shader-glsl"
+        }
+      }
+    },
+    {
+      "repo": "iart-ai/ecommerce-video-skills",
+      "ref": "18bdc66e5bceb440dfeb48a933de5bce1bb33312",
+      "licence": "MIT",
+      "skills": {
+        "photo-slideshow": {
+          "tier": "full",
+          "path": "skills/photo-slideshow"
+        },
+        "product-demo-video": {
+          "tier": "full",
+          "path": "skills/product-demo-video"
+        },
+        "promo-video": {
+          "tier": "full",
+          "path": "skills/promo-video"
+        }
+      }
+    },
+    {
+      "repo": "iart-ai/talking-head-skills",
+      "ref": "eac1f6b01467f6f95d8ab7602310ba0ff67ed91b",
+      "licence": "MIT",
+      "skills": {
+        "talking-head": {
+          "tier": "full",
+          "path": "skills/talking-head"
+        }
+      }
+    },
+    {
+      "repo": "iart-ai/text-message-video-skills",
+      "ref": "f19d6d8d0ed470e5e8a32764389f0784563fa319",
+      "licence": "MIT",
+      "skills": {
+        "text-message-animation": {
+          "tier": "full",
+          "path": "skills/text-message-animation"
+        }
+      }
+    },
+    {
+      "repo": "cloudai-x/threejs-skills",
+      "ref": "0e181866f095b5f06d005133876e926515390d95",
+      "licence": "MIT",
+      "skills": {
+        "threejs-animation": {
+          "tier": "full",
+          "path": "skills/threejs-animation"
+        },
+        "threejs-asset-pipeline": {
+          "tier": "full",
+          "path": "skills/threejs-asset-pipeline"
+        },
+        "threejs-fundamentals": {
+          "tier": "full",
+          "path": "skills/threejs-fundamentals"
+        },
+        "threejs-geometry": {
+          "tier": "full",
+          "path": "skills/threejs-geometry"
+        },
+        "threejs-interaction": {
+          "tier": "full",
+          "path": "skills/threejs-interaction"
+        },
+        "threejs-lighting": {
+          "tier": "full",
+          "path": "skills/threejs-lighting"
+        },
+        "threejs-loaders": {
+          "tier": "full",
+          "path": "skills/threejs-loaders"
+        },
+        "threejs-materials": {
+          "tier": "full",
+          "path": "skills/threejs-materials"
+        },
+        "threejs-performance": {
+          "tier": "full",
+          "path": "skills/threejs-performance"
+        },
+        "threejs-postprocessing": {
+          "tier": "full",
+          "path": "skills/threejs-postprocessing"
+        },
+        "threejs-react-three-fiber": {
+          "tier": "full",
+          "path": "skills/threejs-react-three-fiber"
+        },
+        "threejs-shaders": {
+          "tier": "full",
+          "path": "skills/threejs-shaders"
+        },
+        "threejs-textures": {
+          "tier": "full",
+          "path": "skills/threejs-textures"
+        }
+      }
+    }
+  ]
+}

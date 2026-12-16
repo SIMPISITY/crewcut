@@ -1,0 +1,104 @@
+<!--
+  CrewCut starter style "zoom-through-card" (transition).
+  A white word card lands above the head and holds; then the camera pushes through it into the next shot:
+  over the last 8 frames before the cut the card grows (power3.in) and drifts to the frame centre while its word
+  fades, on the cut frame its fill covers the frame, and over 3 frames that fill clears onto the next shot
+  (11 frames for the push in all). The scene sits over the cut: host start + cut_at = the cut on the edit timeline.
+-->
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    #zc-row {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: calc(var(--y) * 100%);
+      height: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    #zc-card {
+      padding: 32px 64px;
+      border-radius: 30px;
+      background: var(--card);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.32), 0 5px 14px rgba(0, 0, 0, 0.16);
+      opacity: 0;
+    }
+    #zc-word {
+      font-family: "Montserrat", sans-serif;
+      font-weight: 900;
+      font-size: calc(var(--size) * 1920px);
+      line-height: 1;
+      letter-spacing: -0.01em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      color: var(--ink);
+    }
+    #zc-fill {
+      position: absolute;
+      inset: 0;
+      background: var(--card);
+      opacity: 0;
+    }
+  </style>
+  <div
+    id="root"
+    data-composition-id="zoom-through-card"
+    data-width="1080"
+    data-height="1920"
+    data-composition-variables='[
+      {"id":"text","type":"string","label":"Word on the card (said in the line)","default":"step 2","maxLength":12},
+      {"id":"card_at","type":"number","label":"Card lands at (s, on the spoken word)","default":0.2,"min":0,"step":0.01,"unit":"s"},
+      {"id":"cut_at","type":"number","label":"Cut at (s from the host start)","default":1.4,"min":0.4,"step":0.001,"unit":"s"},
+      {"id":"frames_before","type":"number","label":"Push frames before the cut","default":8,"min":6,"max":10,"step":1},
+      {"id":"frames_after","type":"number","label":"Clear frames after the cut","default":3,"min":2,"max":4,"step":1},
+      {"id":"fps","type":"number","label":"Edit frame rate","default":30,"min":24,"max":60,"step":1},
+      {"id":"y","type":"number","label":"Card centre y (frame fraction)","default":0.2,"min":0.12,"max":0.78,"step":0.005},
+      {"id":"size","type":"number","label":"Word size (frame height fraction)","default":0.05,"min":0.03,"max":0.07,"step":0.001},
+      {"id":"card","type":"color","label":"Card colour","default":"#ffffff"},
+      {"id":"ink","type":"color","label":"Word colour","default":"#111214"}
+    ]'
+  >
+    <div id="zc-row" data-layout-allow-overflow>
+      <div id="zc-card"><div id="zc-word" data-var-text="text">step 2</div></div>
+    </div>
+    <div id="zc-fill" data-layout-ignore></div>
+  </div>
+  <script>
+    (function () {
+      const v = window.__hyperframes.getVariables();
+      const tl = gsap.timeline({ paused: true });
+      const f = 1 / Number(v.fps || 30);
+      const cut = Number(v.cut_at);
+      const pre = Math.round(Number(v.frames_before)) * f;
+      const post = Math.round(Number(v.frames_after)) * f;
+      const cy = Number(v.y) * 1920;
+      // Card half height from its type size and padding; the push scales it until it spans the frame height
+      // while its centre drifts to the frame centre.
+      const halfH = (Number(v.size) * 1920 + 64) / 2;
+      const scale = Math.ceil((960 / Math.max(20, halfH - 30)) * 1.1);
+      tl.fromTo("#zc-card", { opacity: 0, scale: 0.96 }, { opacity: 1, scale: 1, duration: 0.25, ease: "power3.out" }, Number(v.card_at));
+      tl.fromTo(
+        "#zc-card",
+        { scale: 1, y: 0, filter: "blur(0px)" },
+        { scale: scale, y: 960 - cy, filter: "blur(10px)", duration: pre, ease: "power3.in", immediateRender: false },
+        cut - pre,
+      );
+      // The word rushes at the camera with the card, then gives way to the card's fill 3 frames before the cut.
+      tl.fromTo("#zc-word", { opacity: 1 }, { opacity: 0, duration: pre - 3 * f, ease: "power2.in", immediateRender: false }, cut - pre);
+      tl.fromTo("#zc-card", { opacity: 1 }, { opacity: 0, duration: 0, immediateRender: false }, cut);
+      // The fill rises over the last two frames (light filling the lens), covers the cut frame, then clears.
+      tl.fromTo("#zc-fill", { opacity: 0 }, { opacity: 0.18, duration: 0, immediateRender: false }, cut - 2 * f - f * 0.25);
+      tl.fromTo("#zc-fill", { opacity: 0.18 }, { opacity: 0.5, duration: 0, immediateRender: false }, cut - f - f * 0.25);
+      tl.fromTo("#zc-fill", { opacity: 0.5 }, { opacity: 1, duration: 0, immediateRender: false }, cut - f * 0.25);
+      tl.fromTo("#zc-fill", { opacity: 1 }, { opacity: 0, duration: post, ease: "power2.out", immediateRender: false }, cut + f * 0.5);
+      window.__timelines["zoom-through-card"] = tl;
+    })();
+  </script>
+</template>

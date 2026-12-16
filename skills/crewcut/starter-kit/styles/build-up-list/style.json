@@ -1,0 +1,23 @@
+{
+  "id": "build-up-list",
+  "name": "Build-up list",
+  "kind": "visual",
+  "description": "White rounded rows with number badges that build one per spoken item (each pops in place, 0.24 s, slight overshoot); the last item lands right before a cut and the whole list stays, then clears together.",
+  "fires": "Whenever the script lists 3 or more things: each row lands on the word that names it, never before. The list clears on the cut after the next idea starts, all rows together.",
+  "params": { "y": 0.615, "width": 0.72, "scale": 1, "in_s": 0.24, "pop_from": 0.94, "ease": "back.out(1.6)", "text_px": 38, "badge_px": 58, "max_items": 5, "card": "#ffffff", "ink": "#111214", "accent": "#111214" },
+  "files": { "block": "block.html", "demo": "demo.mp4", "thumb": "thumb.jpg" },
+  "source": "starter",
+  "added": "2026-11-27",
+  "version": 1,
+  "use": "Copy block.html to compositions/build-up-list.html and mount one host per list (data-composition-id=\"build-up-list\", data-track-kind=\"graphics\", data-start just before the first item, data-duration until the next graphic) with data-variable-values item1..item5 in the speaker's words and item1_at..item5_at from the transcript, relative to the host start. Three rows fit under the captions at the default y; for 4 or 5 rows set scale 0.8, and give each row a soft pop about 12 dB under the voice.",
+  "demo": {
+    "duration": 4,
+    "footage": [
+      { "start": 0, "duration": 2.3 },
+      { "start": 2.3, "duration": 1.7, "values": { "framing": 1.18 } }
+    ],
+    "mount": { "values": { "item1_at": 0.4, "item2_at": 1.1, "item3_at": 1.8, "life": 4 } },
+    "thumb_at": 3.2,
+    "frames_at": [0.5, 1.2, 2.2, 3.2]
+  }
+}

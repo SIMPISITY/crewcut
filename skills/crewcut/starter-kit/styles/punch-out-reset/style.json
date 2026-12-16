@@ -1,0 +1,19 @@
+{
+  "id": "punch-out-reset",
+  "name": "Punch out to reset",
+  "kind": "camera",
+  "description": "Back to the wide framing (1.0) when a new idea starts after a punch-in: a hard cut by default, or a 0.1 s ease.",
+  "fires": "On the first word of a new idea after a punch-in, so the two framings clearly differ across the reset. Never the same scale on both sides, never on a hand-held shot.",
+  "params": { "from": 1.1, "to": 1, "duration": 0, "eased_duration": 0.1, "ease": "power2.out", "origin_x": 0.5, "origin_y": 0.36 },
+  "files": { "block": "block.html", "camera": "camera.js", "demo": "demo.mp4", "thumb": "thumb.jpg" },
+  "source": "starter",
+  "added": "2026-11-27",
+  "version": 1,
+  "use": "Load camera.js as assets/camera/punch-out-reset.js and call CrewCam.punchOut(tl, \"#cam-a01\", <start of the new idea>, { from: <the punched scale> }) on the same wrapper the punch-in used; pass { duration: 0.1 } for the eased version. Put it on a cut point between sentences when one exists, so the reset reads as a cut.",
+  "demo": {
+    "duration": 3,
+    "mount": { "values": { "at": 1.5 } },
+    "thumb_at": 1.43,
+    "frames_at": [0.6, 1.43, 1.5, 2.4]
+  }
+}

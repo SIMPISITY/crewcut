@@ -1,0 +1,126 @@
+<!--
+  CrewCut starter style "title-card" (text).
+  The hook title in one or two lines above the head, built word by word (each word blurs in, 0.08 s apart, no movement),
+  the hero word larger in capitals. When it starts at 0 s the first word is already on screen at frame 0 (the
+  thumbnail). It holds dead still and leaves cleanly on the cut (the host ends), or with a short fade.
+  Every text, colour, size and time is a variable; the word spans are made from line1 / line2 once at load.
+-->
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    #tc-title {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: calc(var(--y) * 100%);
+      height: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+    .tc-line {
+      display: flex;
+      justify-content: center;
+      align-items: baseline;
+      gap: 0 0.26em;
+      white-space: nowrap;
+      font-family: "Montserrat", sans-serif;
+      font-weight: 700;
+      font-size: calc(var(--size) * 1920px * var(--tc-fit, 1));
+      line-height: 1.14;
+      color: var(--colour);
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.35), 0 6px 22px rgba(0, 0, 0, 0.3);
+    }
+    .tc-word {
+      display: inline-block;
+      opacity: 0;
+    }
+    .tc-hero {
+      font-weight: 900;
+      font-size: calc(var(--hero-scale) * 1em);
+      line-height: 1;
+      letter-spacing: -0.01em;
+      text-transform: uppercase;
+      color: var(--hero-colour);
+    }
+  </style>
+  <div
+    id="root"
+    data-composition-id="title-card"
+    data-width="1080"
+    data-height="1920"
+    data-composition-variables='[
+      {"id":"line1","type":"string","label":"Line 1","default":"The one edit","maxLength":26},
+      {"id":"line2","type":"string","label":"Line 2 (may be empty)","default":"everyone skips","maxLength":26},
+      {"id":"hero","type":"string","label":"Hero word (one word of the title)","default":"skips","maxLength":14},
+      {"id":"build_at","type":"number","label":"Build starts at (s; 0 = first word on frame 0)","default":0,"min":0,"step":0.01,"unit":"s"},
+      {"id":"gap","type":"number","label":"Gap between words","default":0.08,"min":0.06,"max":0.12,"step":0.005,"unit":"s"},
+      {"id":"life","type":"number","label":"Leaves at (s)","default":3,"min":0.5,"step":0.05,"unit":"s"},
+      {"id":"exit","type":"enum","label":"Exit","default":"cut","options":[{"value":"cut","label":"On the cut (host ends)"},{"value":"fade","label":"Short fade"}]},
+      {"id":"y","type":"number","label":"Centre y (frame fraction, above the head)","default":0.185,"min":0.12,"max":0.3,"step":0.001},
+      {"id":"size","type":"number","label":"Size (frame height fraction)","default":0.042,"min":0.03,"max":0.06,"step":0.001},
+      {"id":"hero_scale","type":"number","label":"Hero word scale","default":1.4,"min":1.2,"max":1.8,"step":0.05},
+      {"id":"max_width","type":"number","label":"Max line width (frame width fraction)","default":0.8,"min":0.5,"max":0.84,"step":0.01},
+      {"id":"colour","type":"color","label":"Colour","default":"#ffffff"},
+      {"id":"hero_colour","type":"color","label":"Hero colour (the one accent)","default":"#ffffff"}
+    ]'
+  >
+    <div id="tc-title">
+      <div id="tc-l1" class="tc-line" data-tc-text="line1"></div>
+      <div id="tc-l2" class="tc-line" data-tc-text="line2"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const v = window.__hyperframes.getVariables();
+      const tl = gsap.timeline({ paused: true });
+      const hero = String(v.hero || "").trim().toLowerCase().replace(/[^a-z0-9]/g, "");
+      const size = Number(v.size) * 1920;
+      const heroScale = Number(v.hero_scale);
+      const maxPx = Number(v.max_width) * 1080;
+      const words = [];
+      for (const id of ["#tc-l1", "#tc-l2"]) {
+        const line = document.querySelector(id);
+        const text = String(v[line.getAttribute("data-tc-text")] || "").trim();
+        if (!text) {
+          line.style.display = "none";
+          continue;
+        }
+        let est = 0;
+        text.split(/\s+/).forEach(function (w, i) {
+          const span = document.createElement("span");
+          span.className = "tc-word";
+          span.textContent = w;
+          const isHero = hero && w.toLowerCase().replace(/[^a-z0-9]/g, "") === hero;
+          if (isHero) span.classList.add("tc-hero");
+          // Width estimate: Montserrat Bold lower case about 0.58 em, Black capitals about 0.76 em, gap 0.26 em.
+          est += w.length * size * (isHero ? heroScale * 0.76 : 0.58) + (i > 0 ? size * 0.26 : 0);
+          line.appendChild(span);
+          words.push(span);
+        });
+        line.style.setProperty("--tc-fit", String(Math.min(1, maxPx / Math.max(1, est))));
+      }
+      const start = Number(v.build_at);
+      const gap = Number(v.gap);
+      words.forEach(function (w, i) {
+        const at = start + i * gap;
+        if (i === 0 && start <= 0) {
+          tl.fromTo(w, { opacity: 1, filter: "blur(0px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.01 }, 0);
+        } else {
+          tl.fromTo(w, { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, ease: "power3.out" }, at);
+        }
+      });
+      const life = Number(v.life);
+      if (v.exit === "fade") {
+        tl.fromTo("#tc-title", { opacity: 1 }, { opacity: 0, duration: 0.15, ease: "power2.in", immediateRender: false }, life - 0.15);
+      }
+      window.__timelines["title-card"] = tl;
+    })();
+  </script>
+</template>

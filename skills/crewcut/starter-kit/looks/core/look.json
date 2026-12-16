@@ -1,0 +1,26 @@
+{
+  "id": "core",
+  "name": "Core",
+  "colour": "#2f5bd3",
+  "description": "One person talking to camera: voice on frame 1, one-word white captions at y 0.57, a keyword headline above the head, punch in and out with a reason.",
+  "for": "own",
+  "styles": ["punch-in-hook", "punch-out-reset", "subtle-push", "face-follow", "word-captions", "keyword-headline", "proof-card", "build-up-list", "cta-end-card", "flash-cut"],
+  "rules": [
+    { "style": "punch-in-hook", "when": "the first word of the hook, and the one biggest line, on a tripod shot only; never on a hand-held shot" },
+    { "style": "punch-out-reset", "when": "the first word of the next idea after a punch-in, back to the base framing; never the same scale on both sides of a cut" },
+    { "style": "subtle-push", "when": "a graphic lands on a still tripod shot and no punch is running; never on hand-held footage and never stacked with a punch" },
+    { "style": "face-follow", "when": "the talent moves off centre inside a shot; the framing follows the face box, smoothed" },
+    { "style": "word-captions", "when": "every spoken word, one at a time, starting on the voice onset" },
+    { "style": "keyword-headline", "when": "the hook from frame 0, then the main idea of a sentence, above the head in the top band for 2 to 4 s" },
+    { "style": "proof-card", "when": "a claim, number, product or app is named and real proof exists (a photo, a screenshot, an app screen)" },
+    { "style": "build-up-list", "when": "the script lists 3 or more things: each item appears as it is said and all clear together" },
+    { "style": "cta-end-card", "when": "the ending: a comment prompt, a website screenshot or a branded end card" },
+    { "style": "flash-cut", "when": "a section change only, 1 to 3 per video (a light leak or white flash)" }
+  ],
+  "captions": { "font": "Montserrat ExtraBold", "case": "upper", "words": 1, "colour": "#ffffff", "y": 0.57, "size": 0.035 },
+  "cuts": { "gap": 0.2, "keep_reaction": 1.0 },
+  "sound": { "voice_lufs": -21, "music_db_under_voice": -24, "sfx_db_under_voice": -12 },
+  "camera": { "punch_scale": 1.15, "max_changes_per_10s": 3 },
+  "notes": "The talking-head recipe written out in full in starter-kit/talking-head-kit.md. Voice starts on frame 1 and the hook graphic is on screen at frame 0. Captions: one word, small, white, with a soft shadow or thin outline, always centred at y about 0.57 and moved down just enough when the chin sits at or below 0.55; English in capitals; size 0.035 of the frame height (about 65 to 75 px). Any clean, heavy sans works and Montserrat is the default; for other scripts use a font made for that script. cuts.gap is the air after a sentence end (0.15 to 0.25 s); inside a phrase keep about 0.08 s; silent reaction beats about 1 s. Camera: punch_scale 1.15 suits sharp footage and is the limit for 1080p; use 1.10 for calmer edits or softer footage, and up to 1.25 on 4K. No zoom at all on hand-held shots, and never a stabiliser on tripod shots. max_changes_per_10s follows a rhythm of a visual change every 2 to 4 s. Sound: voice -20 to -22 LUFS, true peak at or below -1 dBTP; music from a licensed library, barely audible, not a track already used in the same series; sound effects 10 to 14 dB under the voice peak, varied. Colour: correct first, then a clean, slightly warm grade with every camera matched to one reference shot.",
+  "updated": "2026-12-16"
+}

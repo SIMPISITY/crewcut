@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+*.log
+.DS_Store
+Thumbs.db
+node_modules/
+.venv/
+# private things that must never be committed
+.env
+.env.*
+*.pem
+*.key
+cookies*.txt

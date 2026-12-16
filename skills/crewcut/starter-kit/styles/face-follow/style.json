@@ -1,0 +1,18 @@
+{
+  "id": "face-follow",
+  "name": "Face follow",
+  "kind": "camera",
+  "description": "Keeps the face at a target point while the talent moves: face samples are smoothed, speed-limited and clamped so the frame edge never shows, at a 1.15 framing that leaves room to move.",
+  "fires": "When the talent drifts or leans on a tripod shot and the face would leave its zone (graphics above the head, captions on the chest). Never on hand-held shots, never when the talent barely moves.",
+  "params": { "target_x": 0.5, "target_y": 0.36, "scale": 1.15, "smooth": 0.5, "max_speed": 0.2, "step": 0.0667 },
+  "files": { "block": "block.html", "camera": "camera.js", "demo": "demo.mp4", "thumb": "thumb.jpg" },
+  "source": "starter",
+  "added": "2026-11-27",
+  "version": 1,
+  "use": "Build samples [[t, fx, fy], ...] on the edit timeline from the face boxes of a face detector (OpenCV YuNet works; the face point is between the eyes), load camera.js as assets/camera/face-follow.js and call CrewCam.faceFollow(tl, \"#follow-a03\", samples, { scale: 1.15 }) on an OUTER wrapper of that A-roll piece, with punch moves on an inner wrapper; start it on a cut. Check the clip is from a tripod first.",
+  "demo": {
+    "duration": 5,
+    "thumb_at": 2.6,
+    "frames_at": [0.2, 1.2, 2.6, 4.0]
+  }
+}

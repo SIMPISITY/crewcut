@@ -1,0 +1,19 @@
+{
+  "id": "luxury",
+  "name": "Luxury",
+  "colour": "#9c7c4a",
+  "description": "Premium and luxury brands: one static frame, small letter-spaced type away from the face, no boxes, no timer, the logo only on the end card.",
+  "for": "premium brands",
+  "styles": ["word-captions", "title-card", "cta-end-card"],
+  "rules": [
+    { "style": "word-captions", "when": "every spoken word, as short phrases of small type with no box or pill, below the shoulders or in empty background, on a soft gradient when needed" },
+    { "style": "title-card", "when": "the opening seconds only: a small letter-spaced title at the top, no box, fading in and out" },
+    { "style": "cta-end-card", "when": "the ending, and the only place the logo appears; skip it when the user's notes say no end card" }
+  ],
+  "captions": { "font": "Montserrat Medium", "case": "sentence", "words": 5, "colour": "#ffffff", "y": 0.57, "size": 0.022 },
+  "cuts": { "gap": 0.25, "keep_reaction": 1.0 },
+  "sound": { "voice_lufs": -21, "music_db_under_voice": -24, "sfx_db_under_voice": -14 },
+  "camera": { "punch_scale": 1.0, "max_changes_per_10s": 0 },
+  "notes": "One static framing for the whole piece: no mix of punch-ins and punch-outs, no animated pushes, no flash cuts. No countdown timers, no logo watermark over the picture, no tick or pop sound effects. Text is small and letter-spaced with no boxes, pills or badges; it fades rather than pops, reads elegant rather than cartoonish, and never sits near the face or over the product. Check the wide frame first: on a head-and-shoulders shot any zoom puts text on the face. Captions: phrases of 3 to 7 words in Montserrat Medium at about 43 px (size 0.022), sentence case, below the shoulders or in empty background; y 0.78 on a soft bottom gradient works well when the frame is busy at the default 0.57. Titles: small tracked capitals; a serif such as Cormorant Garamond reads well for titles, but set figures in a sans. Keep natural pauses (cuts.gap 0.25 is the top of the sentence-end range). Voice only, or a very quiet bed: ask. A choice per brand: short soft dissolves (about 6 frames) at real cuts read as premium, but some brands want hard cuts only; ask once and record the answer in the user's notes.",
+  "updated": "2026-12-16"
+}

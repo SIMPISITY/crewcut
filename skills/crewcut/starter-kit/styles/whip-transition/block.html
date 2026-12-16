@@ -1,0 +1,98 @@
+<!--
+  CrewCut starter style "whip-transition" (transition): demo scene.
+  A whip has to move the footage itself, so the move lives in camera.js (CrewCam.whip) and runs on the A-roll
+  camera wrappers in index.html. This scene shows it over a cut between two pieces of the demo backdrop
+  (wide, then a 1.18 framing): 3 frames out with a growing horizontal blur, the cut, 4 frames in that settle.
+  The <svg> filter below is the one index.html needs. Needs compositions/backdrop.html and
+  assets/camera/whip-transition.js (tools/style_demo.py copies both).
+-->
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #0b0c0e;
+    }
+    .wt-cam {
+      position: absolute;
+      inset: 0;
+    }
+    #wt-cam-b {
+      opacity: 0;
+    }
+    #wt-defs {
+      position: absolute;
+      width: 0;
+      height: 0;
+    }
+  </style>
+  <div
+    id="root"
+    data-composition-id="whip-transition"
+    data-width="1080"
+    data-height="1920"
+    data-composition-variables='[
+      {"id":"cut_at","type":"number","label":"Cut at (s)","default":1.5,"min":0.2,"step":0.001,"unit":"s"},
+      {"id":"direction","type":"enum","label":"Picture travels","default":"left","options":[{"value":"left","label":"Left"},{"value":"right","label":"Right"}]},
+      {"id":"frames","type":"number","label":"Frames in all (6 to 8)","default":7,"min":6,"max":8,"step":1},
+      {"id":"frames_before","type":"number","label":"Frames before the cut","default":3,"min":2,"max":4,"step":1},
+      {"id":"distance","type":"number","label":"Travel (frame widths)","default":0.12,"min":0.05,"max":0.12,"step":0.01},
+      {"id":"scale","type":"number","label":"Scale at the peak","default":1.25,"min":1.1,"max":1.4,"step":0.01},
+      {"id":"blur","type":"number","label":"Horizontal blur at the peak (px)","default":32,"min":8,"max":60,"step":1},
+      {"id":"fps","type":"number","label":"Edit frame rate","default":30,"min":24,"max":60,"step":1}
+    ]'
+  >
+    <svg id="wt-defs" width="0" height="0" aria-hidden="true">
+      <filter id="whip-blur" x="-25%" y="0" width="150%" height="100%" color-interpolation-filters="sRGB">
+        <feGaussianBlur id="whip-blur-fe" stdDeviation="0 0" edgeMode="duplicate" />
+      </filter>
+    </svg>
+    <div id="wt-cam-a" class="wt-cam" data-layout-allow-overflow>
+      <div
+        id="wt-footage-a"
+        data-composition-id="backdrop"
+        data-composition-src="compositions/backdrop.html"
+        data-start="0"
+        data-duration="60"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+    </div>
+    <div id="wt-cam-b" class="wt-cam" data-layout-allow-overflow>
+      <div
+        id="wt-footage-b"
+        data-composition-id="backdrop"
+        data-composition-src="compositions/backdrop.html"
+        data-start="0"
+        data-duration="60"
+        data-width="1080"
+        data-height="1920"
+        data-variable-values='{"framing":1.18}'
+      ></div>
+    </div>
+  </div>
+  <script src="assets/camera/whip-transition.js"></script>
+  <script>
+    (function () {
+      const v = window.__hyperframes.getVariables();
+      const tl = gsap.timeline({ paused: true });
+      const cut = Number(v.cut_at);
+      // Demo only: piece A shows until the cut, piece B from the cut (in an edit these are two timed <video> clips).
+      tl.fromTo("#wt-cam-b", { opacity: 0 }, { opacity: 1, duration: 0, immediateRender: false }, cut);
+      tl.fromTo("#wt-cam-a", { opacity: 1 }, { opacity: 0, duration: 0, immediateRender: false }, cut);
+      window.CrewCam.whip(tl, "#wt-cam-a", "#wt-cam-b", cut, {
+        direction: String(v.direction || "left"),
+        frames: Number(v.frames),
+        framesBefore: Number(v.frames_before),
+        distance: Number(v.distance),
+        scale: Number(v.scale),
+        blur: Number(v.blur),
+        fps: Number(v.fps),
+        filter: "#whip-blur",
+        blurNode: "#whip-blur-fe",
+      });
+      window.__timelines["whip-transition"] = tl;
+    })();
+  </script>
+</template>

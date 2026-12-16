@@ -1,0 +1,63 @@
+<!--
+  CrewCut starter style "subtle-push" (camera): demo scene.
+  The move lives in camera.js (CrewCam.subtlePush): a slow +4 % push over 1.6 s, sine.inOut, as a graphic lands.
+  In the demo a proof-card lands at the same moment (mounted beside this scene by tools/style_demo.py).
+  Needs compositions/backdrop.html and assets/camera/subtle-push.js (tools/style_demo.py copies both).
+-->
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #0b0c0e;
+    }
+    #sp-cam {
+      position: absolute;
+      inset: 0;
+    }
+  </style>
+  <div
+    id="root"
+    data-composition-id="subtle-push"
+    data-width="1080"
+    data-height="1920"
+    data-composition-variables='[
+      {"id":"at","type":"number","label":"Push from (s, as the graphic lands)","default":0.8,"min":0,"step":0.01,"unit":"s"},
+      {"id":"from","type":"number","label":"Scale before","default":1,"min":1,"max":1.4,"step":0.01},
+      {"id":"to","type":"number","label":"Scale after (+3 to 5 %)","default":1.04,"min":1.03,"max":1.45,"step":0.01},
+      {"id":"duration","type":"number","label":"Duration","default":1.6,"min":1,"max":2,"step":0.05,"unit":"s"},
+      {"id":"ease","type":"string","label":"Ease","default":"sine.inOut"},
+      {"id":"origin_x","type":"number","label":"Face point x","default":0.5,"min":0,"max":1,"step":0.01},
+      {"id":"origin_y","type":"number","label":"Face point y","default":0.36,"min":0,"max":1,"step":0.01}
+    ]'
+  >
+    <div id="sp-cam" data-layout-allow-overflow>
+      <div
+        id="sp-footage"
+        data-composition-id="backdrop"
+        data-composition-src="compositions/backdrop.html"
+        data-start="0"
+        data-duration="60"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+    </div>
+  </div>
+  <script src="assets/camera/subtle-push.js"></script>
+  <script>
+    (function () {
+      const v = window.__hyperframes.getVariables();
+      const tl = gsap.timeline({ paused: true });
+      window.CrewCam.subtlePush(tl, "#sp-cam", Number(v.at), {
+        from: Number(v.from),
+        to: Number(v.to),
+        duration: Number(v.duration),
+        ease: String(v.ease || "sine.inOut"),
+        originX: Number(v.origin_x),
+        originY: Number(v.origin_y),
+      });
+      window.__timelines["subtle-push"] = tl;
+    })();
+  </script>
+</template>

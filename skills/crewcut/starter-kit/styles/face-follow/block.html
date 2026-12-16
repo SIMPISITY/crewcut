@@ -1,0 +1,68 @@
+<!--
+  CrewCut starter style "face-follow" (camera): demo scene.
+  The move lives in camera.js (CrewCam.faceFollow). In the demo the silhouette drifts left and right inside
+  the footage (the backdrop's subject_path), and the camera follows the face samples so the head stays on the
+  target while the studio behind it slides. Real use: samples come from face tracking on a tripod shot.
+  Needs compositions/backdrop.html and assets/camera/face-follow.js (tools/style_demo.py copies both).
+-->
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #0b0c0e;
+    }
+    #ff-follow {
+      position: absolute;
+      inset: 0;
+    }
+  </style>
+  <div
+    id="root"
+    data-composition-id="face-follow"
+    data-width="1080"
+    data-height="1920"
+    data-composition-variables='[
+      {"id":"samples","type":"string","label":"Face samples JSON [[t,fx,fy],...]","default":"[[0,0.5,0.36],[1.2,0.44,0.36],[2.6,0.56,0.37],[4,0.47,0.36],[5,0.5,0.36]]"},
+      {"id":"target_x","type":"number","label":"Target x","default":0.5,"min":0,"max":1,"step":0.01},
+      {"id":"target_y","type":"number","label":"Target y","default":0.36,"min":0,"max":1,"step":0.01},
+      {"id":"scale","type":"number","label":"Scale (room to move)","default":1.15,"min":1.05,"max":1.4,"step":0.01},
+      {"id":"smooth","type":"number","label":"Smoothing window","default":0.5,"min":0,"max":2,"step":0.05,"unit":"s"},
+      {"id":"max_speed","type":"number","label":"Max speed (frame widths per s)","default":0.2,"min":0.02,"max":1,"step":0.01}
+    ]'
+  >
+    <div id="ff-follow" data-layout-allow-overflow>
+      <div
+        id="ff-footage"
+        data-composition-id="backdrop"
+        data-composition-src="compositions/backdrop.html"
+        data-start="0"
+        data-duration="60"
+        data-width="1080"
+        data-height="1920"
+        data-variable-values='{"subject_path":"[[0,0.5,0.36],[1.2,0.44,0.36],[2.6,0.56,0.37],[4,0.47,0.36],[5,0.5,0.36]]"}'
+      ></div>
+    </div>
+  </div>
+  <script src="assets/camera/face-follow.js"></script>
+  <script>
+    (function () {
+      const v = window.__hyperframes.getVariables();
+      let samples = [];
+      try {
+        samples = JSON.parse(v.samples || "[]");
+      } catch (e) {
+        samples = [];
+      }
+      const tl = gsap.timeline({ paused: true });
+      window.CrewCam.faceFollow(tl, "#ff-follow", samples, {
+        target: [Number(v.target_x), Number(v.target_y)],
+        scale: Number(v.scale),
+        smooth: Number(v.smooth),
+        maxSpeed: Number(v.max_speed),
+      });
+      window.__timelines["face-follow"] = tl;
+    })();
+  </script>
+</template>

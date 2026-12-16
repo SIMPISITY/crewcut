@@ -1,0 +1,53 @@
+{
+  "id": "flash-cut",
+  "name": "White flash cut",
+  "kind": "transition",
+  "description": "A soft white flash over a cut: about 40 % on the frame before, 85 % on the cut frame, about 40 % on the frame after, then gone (3 frames in all).",
+  "fires": "Between sections (a new chapter, the reveal, the switch from problem to answer), at most 2 or 3 times in a video; never on every cut and never between two takes of one sentence.",
+  "params": {
+    "peak": 0.85,
+    "frames_before": 1,
+    "frames_after": 1,
+    "fps": 30,
+    "colour": "#ffffff"
+  },
+  "files": {
+    "block": "block.html",
+    "demo": "demo.mp4",
+    "thumb": "thumb.jpg"
+  },
+  "source": "starter",
+  "added": "2026-11-27",
+  "version": 1,
+  "use": "Copy block.html to compositions/flash-cut.html and mount a host over each chosen cut (data-composition-id=\"flash-cut\", data-track-kind=\"graphics\", data-start = cut - 0.4, data-duration 0.8, z-index above the A-roll and graphics, under the captions) with data-variable-values { \"cut_at\": 0.4 } and fps set to the edit's frame rate. Pair it with a soft whoosh or riser tail from the licensed library about 12 dB under the voice.",
+  "demo": {
+    "duration": 3,
+    "footage": [
+      {
+        "start": 0,
+        "duration": 1.5
+      },
+      {
+        "start": 1.5,
+        "duration": 1.5,
+        "values": {
+          "framing": 1.18
+        }
+      }
+    ],
+    "mount": {
+      "start": 1.1,
+      "duration": 0.8,
+      "values": {
+        "cut_at": 0.4
+      }
+    },
+    "thumb_at": 1.5,
+    "frames_at": [
+      1.46,
+      1.5,
+      1.53,
+      1.56
+    ]
+  }
+}

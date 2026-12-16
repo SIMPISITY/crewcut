@@ -1,0 +1,122 @@
+<!--
+  CrewCut starter style "build-up-list" (visual).
+  A list that builds item by item as each one is said: white rounded rows with a number badge, each row pops in
+  (scale 0.94 to 1 with a slight overshoot, 0.24 s) in its final place, so nothing moves once landed and no row
+  shows before it is said. The last item lands right before a cut and the list stays until the host ends.
+  Up to 5 rows (empty rows are left out). Default place: under the captions, top edge at y 0.615.
+-->
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    #bl-list {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: calc(var(--y) * 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: calc(14px * var(--scale));
+    }
+    .bl-row {
+      width: calc(var(--width) * 1080px);
+      display: flex;
+      align-items: center;
+      gap: calc(22px * var(--scale));
+      padding: calc(16px * var(--scale)) calc(26px * var(--scale));
+      border-radius: calc(24px * var(--scale));
+      background: var(--card);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.3), 0 4px 12px rgba(0, 0, 0, 0.14);
+      opacity: 0;
+    }
+    .bl-num {
+      flex: 0 0 auto;
+      width: calc(58px * var(--scale));
+      height: calc(58px * var(--scale));
+      border-radius: 50%;
+      background: var(--accent);
+      color: var(--badge-text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Montserrat", sans-serif;
+      font-weight: 900;
+      font-size: calc(30px * var(--scale));
+      line-height: 1;
+    }
+    .bl-text {
+      font-family: "Montserrat", sans-serif;
+      font-weight: 700;
+      font-size: calc(38px * var(--scale));
+      line-height: 1.15;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+  </style>
+  <div
+    id="root"
+    data-composition-id="build-up-list"
+    data-width="1080"
+    data-height="1920"
+    data-composition-variables='[
+      {"id":"item1","type":"string","label":"Item 1","default":"Hook in the first second","maxLength":30},
+      {"id":"item2","type":"string","label":"Item 2","default":"One idea per video","maxLength":30},
+      {"id":"item3","type":"string","label":"Item 3","default":"End on a question","maxLength":30},
+      {"id":"item4","type":"string","label":"Item 4 (empty = no row)","default":"","maxLength":30},
+      {"id":"item5","type":"string","label":"Item 5 (empty = no row)","default":"","maxLength":30},
+      {"id":"item1_at","type":"number","label":"Item 1 at (s, when it is said)","default":0.4,"min":0,"step":0.01,"unit":"s"},
+      {"id":"item2_at","type":"number","label":"Item 2 at (s)","default":1.1,"min":0,"step":0.01,"unit":"s"},
+      {"id":"item3_at","type":"number","label":"Item 3 at (s)","default":1.8,"min":0,"step":0.01,"unit":"s"},
+      {"id":"item4_at","type":"number","label":"Item 4 at (s)","default":2.5,"min":0,"step":0.01,"unit":"s"},
+      {"id":"item5_at","type":"number","label":"Item 5 at (s)","default":3.2,"min":0,"step":0.01,"unit":"s"},
+      {"id":"life","type":"number","label":"Leaves at (s)","default":4,"min":0.5,"step":0.05,"unit":"s"},
+      {"id":"exit","type":"enum","label":"Exit","default":"cut","options":[{"value":"cut","label":"On the cut (host ends)"},{"value":"fade","label":"Short fade, all rows together"}]},
+      {"id":"numbered","type":"boolean","label":"Number badges","default":true},
+      {"id":"y","type":"number","label":"Top edge y (frame fraction)","default":0.615,"min":0.12,"max":0.75,"step":0.005},
+      {"id":"width","type":"number","label":"Row width (frame width fraction)","default":0.72,"min":0.5,"max":0.84,"step":0.01},
+      {"id":"scale","type":"number","label":"Row scale (0.8 for 4 or 5 rows)","default":1,"min":0.7,"max":1.2,"step":0.05},
+      {"id":"card","type":"color","label":"Row colour","default":"#ffffff"},
+      {"id":"ink","type":"color","label":"Text colour","default":"#111214"},
+      {"id":"accent","type":"color","label":"Badge colour","default":"#111214"},
+      {"id":"badge_text","type":"color","label":"Badge number colour","default":"#ffffff"}
+    ]'
+  >
+    <div id="bl-list">
+      <div id="bl-row1" class="bl-row"><span class="bl-num">1</span><span class="bl-text" data-var-text="item1">Hook in the first second</span></div>
+      <div id="bl-row2" class="bl-row"><span class="bl-num">2</span><span class="bl-text" data-var-text="item2">One idea per video</span></div>
+      <div id="bl-row3" class="bl-row"><span class="bl-num">3</span><span class="bl-text" data-var-text="item3">End on a question</span></div>
+      <div id="bl-row4" class="bl-row"><span class="bl-num">4</span><span class="bl-text" data-var-text="item4"></span></div>
+      <div id="bl-row5" class="bl-row"><span class="bl-num">5</span><span class="bl-text" data-var-text="item5"></span></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const v = window.__hyperframes.getVariables();
+      const tl = gsap.timeline({ paused: true });
+      const numbered = !(v.numbered === false || v.numbered === "false");
+      for (let i = 1; i <= 5; i++) {
+        const row = document.querySelector("#bl-row" + i);
+        if (!String(v["item" + i] || "").trim()) {
+          row.style.display = "none";
+          continue;
+        }
+        if (!numbered) row.querySelector(".bl-num").style.display = "none";
+        tl.fromTo(
+          row,
+          { opacity: 0, scale: 0.94 },
+          { opacity: 1, scale: 1, duration: 0.24, ease: "back.out(1.6)" },
+          Number(v["item" + i + "_at"]),
+        );
+      }
+      const life = Number(v.life);
+      if (v.exit === "fade") {
+        tl.fromTo("#bl-list", { opacity: 1 }, { opacity: 0, duration: 0.15, ease: "power2.in", immediateRender: false }, life - 0.15);
+      }
+      window.__timelines["build-up-list"] = tl;
+    })();
+  </script>
+</template>

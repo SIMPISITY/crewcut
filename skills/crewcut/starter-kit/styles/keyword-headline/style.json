@@ -1,0 +1,19 @@
+{
+  "id": "keyword-headline",
+  "name": "Keyword headline above the head",
+  "kind": "text",
+  "description": "Small lead-in, the HUGE keyword, small follow-up, centred above the head; each tier blurs in on its word with no movement, then it holds dead still and leaves with a 0.15 s fade or on the cut.",
+  "fires": "When a line has one word that carries it (an idea, a promise, a twist). The keyword lands on the frame it is spoken; 2 to 4 s on screen; one main graphic at a time; only where the head leaves room above it.",
+  "params": { "y": 0.183, "keyword_size": 0.06, "line_size": 0.024, "max_width": 0.78, "blur_px": 8, "in_s": 0.18, "out_s": 0.15, "colour": "#ffffff", "keyword_colour": "#ffffff", "font": "Montserrat 900 / 700" },
+  "files": { "block": "block.html", "demo": "demo.mp4", "thumb": "thumb.jpg" },
+  "source": "starter",
+  "added": "2026-11-27",
+  "version": 1,
+  "use": "Copy block.html to compositions/keyword-headline.html and mount one host per headline (data-composition-id=\"keyword-headline\", data-track-kind=\"graphics\", data-start a little before the lead-in word, data-duration = life) with data-variable-values lead, keyword, follow and the three word times from the transcript, relative to the host start. Measure the head top on that shot first: the block's bottom edge must stay above it (lower y or size if not); add a soft pop about 12 dB under the voice on the keyword.",
+  "demo": {
+    "duration": 3.6,
+    "mount": { "values": { "lead_at": 0.3, "keyword_at": 0.62, "follow_at": 1.05, "life": 3.3 } },
+    "thumb_at": 1.8,
+    "frames_at": [0.4, 0.66, 1.4, 3.25]
+  }
+}

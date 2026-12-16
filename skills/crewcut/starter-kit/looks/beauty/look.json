@@ -1,0 +1,19 @@
+{
+  "id": "beauty",
+  "name": "Beauty",
+  "colour": "#e0663f",
+  "description": "Beauty and skincare: fast clean shots with the action already moving, glowing pink statement text, a warm grade, upbeat pop.",
+  "for": "beauty brands",
+  "styles": ["title-card", "word-captions", "subtle-push"],
+  "rules": [
+    { "style": "title-card", "when": "the concept's statement line: white Bebas Neue capitals with a #EF4C80 pink glow, centred, in one fixed position for its whole life, in and out on cuts, no emoji" },
+    { "style": "word-captions", "when": "only when the talent speaks on the track or a voice-over runs; music-only pieces carry the statement text instead" },
+    { "style": "subtle-push", "when": "the final smiling look is too short to hold 1.5 to 3 s: hold the last frame with a slow push-in" }
+  ],
+  "captions": { "font": "Inter", "case": "upper", "words": 1, "colour": "#ffffff", "y": 0.57, "size": 0.035 },
+  "cuts": { "gap": 0.2, "keep_reaction": 1.0 },
+  "sound": { "voice_lufs": -21, "music_db_under_voice": -18, "sfx_db_under_voice": -12 },
+  "camera": { "punch_scale": 1.1, "max_changes_per_10s": 1 },
+  "notes": "Shots run about 1.6 s; extreme close-ups are about half of all shots and medium or wider shots about 2%; the action is already moving on frame 1. Fast and upbeat, but no jarring cuts; alternate the angles that were shot. Every product that appears is shown applied and in focus (measure sharpness on the product area); less application, more posing and result. Eyes on the lens with a smile in every frame that shows them; the tripod camera for face shots; hand-held shots stabilised and steady, tripod shots never stabilised. The only camera move is the final hold push (punch_scale 1.1); framing changes come from shot choice and static crops. Grade: match the cameras, then a soft, warm beauty finish (a starting point: white-balance gains 1.07 / 1.0 / 0.92 for red, green and blue, saturation 1.08, contrast 1.03). Music: the exact song the brief or its reference names (a lip-sync carries its own song), otherwise upbeat, on-theme pop that suits the audience, vocals welcome, never calm lounge, piano or comedy beds; start where the action and the music start; in music-only pieces the music leads. A cute pop on every item in stop-motion 'items appear' pieces. Ending: a clean smile into the lens held 1.5 to 3 s, the music extended on the beat and faded, never abrupt. The statement text glows pink on light backgrounds too, with no dark outline. Music-only pieces often work with no end card or logo. Keep captions in a neutral sans (Inter), low and off the face, and give any offer code a designed highlight.",
+  "updated": "2026-12-16"
+}

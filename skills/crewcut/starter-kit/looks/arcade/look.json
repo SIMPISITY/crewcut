@@ -1,0 +1,20 @@
+{
+  "id": "arcade",
+  "name": "Arcade",
+  "colour": "#6a3df0",
+  "description": "Venues, gaming and events: glowing yellow titles for what is named, seamless whip match cuts, real reactions with their own sound, no zooms on hand-held footage.",
+  "for": "venues, gaming and events",
+  "styles": ["word-captions", "keyword-headline", "whip-transition", "cta-end-card"],
+  "rules": [
+    { "style": "word-captions", "when": "every spoken word, starting 2 frames after a picture cut, never twice for a word that spans a cut" },
+    { "style": "keyword-headline", "when": "an attraction, game or event is named: a glowing yellow Anton title, lines tight at about 1.05x the size" },
+    { "style": "whip-transition", "when": "two clips were shot with matching in-camera whips: cut blur to blur on the frame both share, with a dissolve of 2 to 3 frames at most" },
+    { "style": "cta-end-card", "when": "the ending: a black card with white and yellow Anton and a purple BOOK NOW button; a logo only when the brief asks for one" }
+  ],
+  "captions": { "font": "Montserrat Black", "case": "upper", "words": 1, "colour": "#ffffff", "y": 0.57, "size": 0.035 },
+  "cuts": { "gap": 0.2, "keep_reaction": 1.0 },
+  "sound": { "voice_lufs": -21, "music_db_under_voice": -23, "sfx_db_under_voice": -12 },
+  "camera": { "punch_scale": 1.0, "max_changes_per_10s": 0 },
+  "notes": "Made for footage shot hand-held on the floor of a venue: no zooms or pushes; a static crop per shot (about 1.12) is fine. The palette is neon purple and blue with bold display titles. Transitions between clips shot with matching whips must be seamless: find the shared frames on strips of both whips and cut there, so the move never plays twice. When a line names a reaction or an action (screaming, laughing, firing), show that moment with its own sound; screams show as sustained energy between 1.2 and 4 kHz plus a visible flinch, and say when they were found by measurement and not checked by ear. Multi-line display titles sit tight: Anton's default line height is about 1.4x, so use about 1.05x and check a rendered frame. Keep logos off the picture unless the brief asks for one. A variant that also works: white Montserrat Black captions of 2 to 3 words at y 0.73 (about 70 px) over a music bed about 23 dB under speech.",
+  "updated": "2026-12-16"
+}

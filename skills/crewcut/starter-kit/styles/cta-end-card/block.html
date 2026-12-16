@@ -1,0 +1,119 @@
+<!--
+  CrewCut starter style "cta-end-card" (visual).
+  The closing call to action: a soft dark gradient rises from the bottom (the face stays visible above it),
+  a small lead line, the big call ("PART 2") and an optional small line blur in one after another, then it holds
+  at least 1.5 s to the end. No logo unless one is given. Every text, colour and time is a variable.
+-->
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    #cta-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0) 36%, rgba(0, 0, 0, calc(var(--scrim) * 0.7)) 53%, rgba(0, 0, 0, var(--scrim)) 68%, rgba(0, 0, 0, var(--scrim)) 100%);
+      opacity: 0;
+    }
+    #cta-stack {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: calc(var(--y) * 100%);
+      height: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+    #cta-logo {
+      display: none;
+      height: 96px;
+      width: auto;
+      margin-bottom: 26px;
+      opacity: 0;
+    }
+    #cta-lead {
+      font-family: "Montserrat", sans-serif;
+      font-weight: 700;
+      font-size: 48px;
+      line-height: 1.1;
+      color: var(--colour);
+      opacity: 0;
+    }
+    #cta-main {
+      font-family: "Montserrat", sans-serif;
+      font-weight: 900;
+      font-size: calc(150px * var(--cta-fit, 1));
+      line-height: 1.02;
+      letter-spacing: -0.01em;
+      text-transform: uppercase;
+      color: var(--accent);
+      white-space: nowrap;
+      margin-top: 6px;
+      opacity: 0;
+    }
+    #cta-sub {
+      margin-top: 18px;
+      font-family: "Inter", sans-serif;
+      font-weight: 700;
+      font-size: 38px;
+      line-height: 1.2;
+      color: var(--colour);
+      opacity: 0;
+    }
+  </style>
+  <div
+    id="root"
+    data-composition-id="cta-end-card"
+    data-width="1080"
+    data-height="1920"
+    data-composition-variables='[
+      {"id":"lead","type":"string","label":"Lead line (small)","default":"follow for","maxLength":30},
+      {"id":"main","type":"string","label":"Call (big)","default":"part 2","maxLength":14},
+      {"id":"sub","type":"string","label":"Small line under it (may be empty)","default":"","maxLength":34},
+      {"id":"logo","type":"string","label":"Logo (assets/...; empty = no logo)","default":""},
+      {"id":"at","type":"number","label":"Starts at (s)","default":0.5,"min":0,"step":0.01,"unit":"s"},
+      {"id":"hold","type":"number","label":"Holds at least (s)","default":1.5,"min":1,"step":0.1,"unit":"s"},
+      {"id":"y","type":"number","label":"Centre y (frame fraction)","default":0.64,"min":0.4,"max":0.75,"step":0.005},
+      {"id":"scrim","type":"number","label":"Scrim darkness at the bottom","default":0.72,"min":0,"max":0.9,"step":0.01},
+      {"id":"colour","type":"color","label":"Text colour","default":"#ffffff"},
+      {"id":"accent","type":"color","label":"Call colour","default":"#ffffff"}
+    ]'
+  >
+    <div id="cta-scrim"></div>
+    <div id="cta-stack">
+      <img id="cta-logo" data-var-src="logo" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="" />
+      <div id="cta-lead" data-var-text="lead">follow for</div>
+      <div id="cta-main" data-var-text="main">part 2</div>
+      <div id="cta-sub" data-var-text="sub"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const v = window.__hyperframes.getVariables();
+      const tl = gsap.timeline({ paused: true });
+      const at = Number(v.at);
+      const main = String(v.main || "");
+      document.querySelector("#cta-main").style.setProperty("--cta-fit", String(Math.min(1, 860 / Math.max(1, main.length * 150 * 0.76))));
+      if (!v.lead) document.querySelector("#cta-lead").style.display = "none";
+      if (!v.sub) document.querySelector("#cta-sub").style.display = "none";
+      const steps = [];
+      if (v.logo) {
+        document.querySelector("#cta-logo").style.display = "block";
+        steps.push("#cta-logo");
+      }
+      steps.push("#cta-lead", "#cta-main", "#cta-sub");
+      tl.fromTo("#cta-scrim", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, at);
+      steps.forEach(function (sel, i) {
+        tl.fromTo(sel, { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power3.out" }, at + 0.08 + i * 0.12);
+      });
+      // Hold: the last line is landed by about at + 0.6 s; keep the host at least that plus `hold`.
+      tl.to({}, { duration: Number(v.hold) }, at + 0.6);
+      window.__timelines["cta-end-card"] = tl;
+    })();
+  </script>
+</template>

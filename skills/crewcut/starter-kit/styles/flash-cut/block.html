@@ -1,0 +1,61 @@
+<!--
+  CrewCut starter style "flash-cut" (transition).
+  A soft white flash over a cut between two A-roll pieces: one frame rising before the cut, the peak on the cut
+  frame, one frame falling after it (3 frames in all; frames_before / frames_after change that). The scene sits over the cut: mount it so that
+  host start + cut_at = the cut on the edit timeline.
+-->
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    #fc-flash {
+      position: absolute;
+      inset: 0;
+      background: var(--colour);
+      opacity: 0;
+    }
+  </style>
+  <div
+    id="root"
+    data-composition-id="flash-cut"
+    data-width="1080"
+    data-height="1920"
+    data-composition-variables='[
+      {"id":"cut_at","type":"number","label":"Cut at (s from the host start)","default":0.4,"min":0.05,"step":0.001,"unit":"s"},
+      {"id":"peak","type":"number","label":"Peak opacity","default":0.85,"min":0.3,"max":1,"step":0.05},
+      {"id":"frames_before","type":"number","label":"Frames rising before the cut","default":1,"min":1,"max":2,"step":1},
+      {"id":"frames_after","type":"number","label":"Frames fading after the cut","default":1,"min":1,"max":3,"step":1},
+      {"id":"fps","type":"number","label":"Edit frame rate","default":30,"min":24,"max":60,"step":1},
+      {"id":"colour","type":"color","label":"Colour","default":"#ffffff"}
+    ]'
+  >
+    <div id="fc-flash" data-layout-ignore></div>
+  </div>
+  <script>
+    (function () {
+      const v = window.__hyperframes.getVariables();
+      const tl = gsap.timeline({ paused: true });
+      const f = 1 / Number(v.fps || 30);
+      const cut = Number(v.cut_at);
+      const nb = Math.max(1, Math.round(Number(v.frames_before)));
+      const na = Math.max(1, Math.round(Number(v.frames_after)));
+      const peak = Number(v.peak);
+      // One value per frame: rising before the cut, the peak on the cut frame, falling after it, then clear.
+      const steps = [];
+      for (let i = nb; i >= 1; i--) steps.push([cut - i * f, peak * 0.9 * (1 - i / (nb + 1))]);
+      steps.push([cut, peak]);
+      for (let i = 1; i <= na; i++) steps.push([cut + i * f, peak * (1 - i / (na + 1))]);
+      steps.push([cut + (na + 1) * f, 0]);
+      let prev = 0;
+      for (const [t, o] of steps) {
+        // A quarter frame early so the frame sampled at t always shows the new value.
+        tl.fromTo("#fc-flash", { opacity: prev }, { opacity: o, duration: 0, immediateRender: false }, Math.max(0, t - f * 0.25));
+        prev = o;
+      }
+      window.__timelines["flash-cut"] = tl;
+    })();
+  </script>
+</template>

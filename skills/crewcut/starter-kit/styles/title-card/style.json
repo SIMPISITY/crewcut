@@ -1,0 +1,19 @@
+{
+  "id": "title-card",
+  "name": "Hook title card",
+  "kind": "text",
+  "description": "The hook title in one or two lines above the head, built word by word (blur-in, 0.08 s apart, no movement) with the hero word larger in capitals; first word on screen at frame 0, then it holds still and leaves cleanly on the cut.",
+  "fires": "On the hook, from frame 0 of the video (the thumbnail), when the first line needs to be read without sound. One per video; it leaves on the first cut or after the hook line ends.",
+  "params": { "y": 0.185, "size": 0.042, "hero_scale": 1.4, "gap": 0.08, "in_s": 0.13, "blur_px": 6, "max_width": 0.8, "colour": "#ffffff", "hero_colour": "#ffffff", "exit": "cut" },
+  "files": { "block": "block.html", "demo": "demo.mp4", "thumb": "thumb.jpg" },
+  "source": "starter",
+  "added": "2026-11-27",
+  "version": 1,
+  "use": "Copy block.html to compositions/title-card.html and mount it at data-start 0 with data-duration up to the first cut (data-track-kind=\"graphics\"), data-variable-values line1, line2 and hero taken from the spoken hook (never words that were not said). Keep the lines short (about 5 words), check the bottom line stays above the head on the opening shot, and pair it with the punch-in-hook.",
+  "demo": {
+    "duration": 3.2,
+    "mount": { "values": { "life": 3.2 } },
+    "thumb_at": 1.6,
+    "frames_at": [0, 0.17, 0.33, 1.6]
+  }
+}

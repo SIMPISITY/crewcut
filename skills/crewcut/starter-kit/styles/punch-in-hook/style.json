@@ -1,0 +1,19 @@
+{
+  "id": "punch-in-hook",
+  "name": "Punch in on the hook",
+  "kind": "camera",
+  "description": "A fast 10 % push in 0.12 s on the first word of the hook, scaled around the face point, then it holds.",
+  "fires": "On the first word of the hook, once. Never twice in a row, never on a hand-held shot, never past what the footage can take (about 1.15x on 1080p, 1.4x on 4K).",
+  "params": { "scale": 1.1, "duration": 0.12, "ease": "power3.out", "origin_x": 0.5, "origin_y": 0.36 },
+  "files": { "block": "block.html", "camera": "camera.js", "demo": "demo.mp4", "thumb": "thumb.jpg" },
+  "source": "starter",
+  "added": "2026-11-27",
+  "version": 1,
+  "use": "Copy camera.js to the edit as assets/camera/punch-in-hook.js and load it in index.html, wrap each A-roll <video> in an untimed div (id cam-a01, cam-a02...), then call CrewCam.punchIn(tl, \"#cam-a01\", <start of the first hook word>, { scale: 1.1, originX, originY }) with the face point from the face boxes, before the root timeline is registered. Follow it with punch-out-reset on the next idea.",
+  "demo": {
+    "duration": 3,
+    "mount": { "values": { "at": 0.7 } },
+    "thumb_at": 1.6,
+    "frames_at": [0.4, 0.73, 0.8, 2.0]
+  }
+}

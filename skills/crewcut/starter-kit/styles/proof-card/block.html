@@ -1,0 +1,106 @@
+<!--
+  CrewCut starter style "proof-card" (visual).
+  A white rounded card with a stat (or a screenshot) and a one-line label. It slides up 40 px with a fade,
+  sits still with a soft shadow, and leaves with a short fade (or on the cut). Default place: under the
+  captions, clear of the face (centre y 0.69).
+  Every text, colour and time is a variable: mount it with data-variable-values on the host.
+-->
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    #pc-row {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: calc(var(--y) * 100%);
+      height: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    #pc-card {
+      width: calc(var(--width) * 1080px);
+      padding: 34px 44px 38px;
+      border-radius: 34px;
+      background: var(--card);
+      box-shadow: 0 26px 60px rgba(0, 0, 0, 0.34), 0 6px 16px rgba(0, 0, 0, 0.16);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      opacity: 0;
+    }
+    #pc-stat {
+      font-family: "Montserrat", sans-serif;
+      font-weight: 900;
+      font-size: 124px;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    #pc-shot {
+      display: none;
+      width: 100%;
+      max-height: 560px;
+      object-fit: contain;
+      border-radius: 18px;
+    }
+    #pc-label {
+      margin-top: 14px;
+      font-family: "Inter", sans-serif;
+      font-weight: 700;
+      font-size: 36px;
+      line-height: 1.2;
+      color: var(--label-colour);
+    }
+  </style>
+  <div
+    id="root"
+    data-composition-id="proof-card"
+    data-width="1080"
+    data-height="1920"
+    data-composition-variables='[
+      {"id":"mode","type":"enum","label":"Slot","default":"stat","options":[{"value":"stat","label":"Stat"},{"value":"image","label":"Screenshot"}]},
+      {"id":"stat","type":"string","label":"Stat","default":"+214%","maxLength":12},
+      {"id":"image","type":"string","label":"Screenshot (assets/...)","default":""},
+      {"id":"label","type":"string","label":"Label (one line)","default":"views in 30 days","maxLength":34},
+      {"id":"at","type":"number","label":"Lands at (s, on the spoken word)","default":0.5,"min":0,"step":0.01,"unit":"s"},
+      {"id":"life","type":"number","label":"Leaves at (s)","default":3,"min":0.5,"step":0.05,"unit":"s"},
+      {"id":"exit","type":"enum","label":"Exit","default":"fade","options":[{"value":"fade","label":"Short fade"},{"value":"cut","label":"On the cut (host ends)"}]},
+      {"id":"y","type":"number","label":"Centre y (frame fraction)","default":0.69,"min":0.12,"max":0.78,"step":0.005},
+      {"id":"width","type":"number","label":"Width (frame fraction)","default":0.62,"min":0.4,"max":0.8,"step":0.01},
+      {"id":"card","type":"color","label":"Card","default":"#ffffff"},
+      {"id":"ink","type":"color","label":"Stat colour","default":"#111214"},
+      {"id":"label_colour","type":"color","label":"Label colour","default":"#55585e"}
+    ]'
+  >
+    <div id="pc-row">
+      <div id="pc-card">
+        <div id="pc-stat" data-var-text="stat">+214%</div>
+        <img id="pc-shot" data-var-src="image" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="" />
+        <div id="pc-label" data-var-text="label">views in 30 days</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const v = window.__hyperframes.getVariables();
+      const tl = gsap.timeline({ paused: true });
+      const at = Number(v.at);
+      const life = Number(v.life);
+      if (v.mode === "image" && v.image) {
+        document.querySelector("#pc-stat").style.display = "none";
+        document.querySelector("#pc-shot").style.display = "block";
+      }
+      tl.fromTo("#pc-card", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.32, ease: "power3.out" }, at);
+      if (v.exit !== "cut" && life > at + 0.5) {
+        tl.fromTo("#pc-card", { y: 0, opacity: 1 }, { y: -10, opacity: 0, duration: 0.16, ease: "power2.in", immediateRender: false }, life - 0.16);
+      }
+      window.__timelines["proof-card"] = tl;
+    })();
+  </script>
+</template>
