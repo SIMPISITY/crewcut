@@ -274,9 +274,10 @@ def check_programs(ctx: dict) -> None:
         if p and name == "node":
             out = subprocess.run([p, "--version"], capture_output=True, text=True).stdout.strip()
             major = int(re.sub(r"[^0-9.]", "", out).split(".")[0] or 0)
-            note(f"node {out}" + ("" if major >= 18 else " (too old)"))
-            if major < 18:
-                problem("Node.js 18 or newer is needed for the studio and HyperFrames (https://nodejs.org)")
+            note(f"node {out}" + ("" if major >= 22 else " (too old)"))
+            if major < 22:
+                problem("Node.js 22 or newer is needed: HyperFrames, the renderer, will not run on older versions. "
+                        "Install the current LTS from https://nodejs.org, then run the installer again")
         elif p:
             note(f"{name}: found")
         else:

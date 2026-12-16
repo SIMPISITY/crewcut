@@ -13,10 +13,10 @@ jobs:
     name: Nothing private in the repository
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           fetch-depth: 0
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - name: Keys, private addresses, personal paths, emails
@@ -28,13 +28,13 @@ jobs:
     name: Code parses
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
-          node-version: "20"
+          node-version: "22"
       - name: Python
         run: python -m compileall -q install.py scripts skills
       - name: JavaScript
@@ -51,13 +51,13 @@ jobs:
         os: [windows-latest, macos-latest, ubuntu-latest]
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
-          node-version: "20"
+          node-version: "22"
       - name: FFmpeg (Linux)
         if: runner.os == 'Linux'
         run: sudo apt-get update && sudo apt-get install -y ffmpeg
@@ -70,7 +70,6 @@ jobs:
       - name: Install into a test profile
         shell: bash
         run: python install.py --profile "$RUNNER_TEMP/profile" --skills core
-        continue-on-error: true
       - name: Smoke test (setup, doctor, project, studio, review)
         shell: bash
         run: python scripts/smoke_test.py --profile "$RUNNER_TEMP/profile"

@@ -41,7 +41,7 @@ Python 3 runs.
 only when that version is already in the npx cache; if an offline run fails, run it online. Skip its `events` and
 `feedback` commands unless the user asks for them.
 
-**Platforms.** Windows is fully tested; macOS and Linux are beta. CrewCut needs Python 3.10+, Node 18+, ffmpeg and git;
+**Platforms.** Windows is fully tested; macOS and Linux are beta. CrewCut needs Python 3.10+, Node 22+, ffmpeg and git;
 `crew.py doctor` checks them.
 
 ## 1. Start of every project (in this order, in one message)

@@ -364,7 +364,7 @@ def cmd_doctor(home: Home, args) -> None:
     add("python 3.10+", v >= (3, 10), f"{v.major}.{v.minor}.{v.micro} at {sys.executable}")
     rc, out = _run(["node", "--version"])
     nv = _version_tuple(out) if rc == 0 else ()
-    add("node 18+", rc == 0 and nv >= (18,), out.splitlines()[0] if (rc == 0 and out) else "missing: install Node.js 18 or newer")
+    add("node 22+", rc == 0 and nv >= (22,), (out.splitlines()[0] + ("" if nv >= (22,) else ": too old, HyperFrames needs Node.js 22 or newer")) if (rc == 0 and out) else "missing: install Node.js 22 or newer")
     npx = shutil.which("npx")
     add("npx", bool(npx), npx or "missing: it comes with Node.js")
     for tool in ("ffmpeg", "ffprobe"):
@@ -461,7 +461,7 @@ def start_studio(home: Home, port: int, wait_s: float = 30.0) -> tuple[bool, int
         return True, None, log
     node = shutil.which("node")
     if not node:
-        raise SystemExit("Node.js is not on PATH. Install Node 18 or newer, then run: python crew.py open")
+        raise SystemExit("Node.js is not on PATH. Install Node 22 or newer, then run: python crew.py open")
     server = ENGINE / "studio" / "server.mjs"
     env = dict(os.environ, CREWCUT_HOME=str(home.path), CREWCUT_PORT=str(port), CREWCUT_PYTHON=sys.executable)
     kw: dict = {"cwd": str(server.parent), "env": env, "stdin": subprocess.DEVNULL, "close_fds": True}

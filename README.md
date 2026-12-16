@@ -155,7 +155,7 @@ more. The installer fetches each one from its original repository at a reviewed 
 
 - [Claude Code](https://claude.com/claude-code) (the desktop app's Code tab or the CLI) with a Claude plan that includes it
 - Windows 10 or 11 (tested), macOS 13+ or Linux (beta)
-- Python 3.10+, Node.js 18+, Git, FFmpeg (the installer adds them)
+- Python 3.10+, Node.js 22+, Git, FFmpeg (the installer adds them)
 - About 3 GB of disk for the tools, plus room for your footage. A GPU is optional (faster transcription).
 
 ## Honest limits

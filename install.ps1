@@ -43,7 +43,18 @@ Write-Host 'CrewCut for Windows' -ForegroundColor Cyan
 Write-Host ''
 Write-Host '== Programs'
 if (Test-Command 'git') { Write-Host '   git: found' } else { Install-Program 'Git.Git' 'Git' }
-if (Test-Command 'node') { Write-Host "   node: $(node --version)" } else { Install-Program 'OpenJS.NodeJS.LTS' 'Node.js LTS' }
+$nodeMajor = 0
+if (Test-Command 'node') { $nodeMajor = [int]((node --version) -replace '^v(\d+).*', '$1') }
+if ($nodeMajor -ge 22) { Write-Host "   node: $(node --version)" }
+elseif ($nodeMajor -gt 0) {
+    Write-Host "   node $(node --version) is too old for HyperFrames (needs 22 or newer): updating to the current LTS"
+    if (Test-Command 'winget') {
+        winget upgrade --id OpenJS.NodeJS.LTS -e --silent --accept-package-agreements --accept-source-agreements | Out-Host
+        if ($LASTEXITCODE -ne 0) { Install-Program 'OpenJS.NodeJS.LTS' 'Node.js LTS' }
+        Update-SessionPath
+    } else { Write-Host '   ! Install the current Node.js LTS from https://nodejs.org, then run this again.' -ForegroundColor Yellow }
+}
+else { Install-Program 'OpenJS.NodeJS.LTS' 'Node.js LTS' }
 if (Test-Command 'ffmpeg') { Write-Host '   ffmpeg: found' } else { Install-Program 'Gyan.FFmpeg' 'FFmpeg' }
 $py = Find-Python
 if (-not $py) {

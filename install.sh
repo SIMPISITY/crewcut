@@ -18,7 +18,7 @@ find_python() {
 }
 
 node_ok() {
-  have node && node -e 'process.exit(parseInt(process.versions.node) >= 18 ? 0 : 1)' 2>/dev/null
+  have node && node -e 'process.exit(parseInt(process.versions.node) >= 22 ? 0 : 1)' 2>/dev/null
 }
 
 echo "CrewCut for $(uname -s) (beta)"
@@ -42,6 +42,7 @@ if [ ${#missing[@]} -gt 0 ]; then
         case "$m" in python) pkgs+=(python@3.12) ;; *) pkgs+=("$m") ;; esac
       done
       brew install "${pkgs[@]}"
+      if have node && ! node_ok; then brew upgrade node || true; fi
       ;;
     *)
       if have apt-get; then
@@ -57,7 +58,8 @@ if [ ${#missing[@]} -gt 0 ]; then
   esac
   hash -r
   PY="$(find_python)" || { echo "   ! Python 3.10 or newer is still missing."; exit 1; }
-  node_ok || echo "   ! Node.js 18 or newer is needed for the studio and HyperFrames (see https://nodejs.org)."
+  node_ok || echo "   ! Node.js 22 or newer is needed (HyperFrames, the renderer). Your package manager may ship an older one:
+     install the current LTS from https://nodejs.org or with nvm, then run this again."
 else
   echo "   git, node $(node --version), ffmpeg, $PY: found"
 fi

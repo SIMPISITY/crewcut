@@ -22,7 +22,7 @@ Say in a few lines what the installer does:
 - copies the `crewcut` skill (and its small `openverse` helper) into `~/.claude/skills`;
 - creates the work folder `~/CrewCut` (projects, looks, rules, taste) with its own Python environment in
   `~/CrewCut/.venv`, so system Python is never touched;
-- installs the programs it needs if they are missing: Git, Python 3.10+, Node.js 18+, FFmpeg (winget on Windows,
+- installs the programs it needs if they are missing: Git, Python 3.10+, Node.js 22+, FFmpeg (winget on Windows,
   Homebrew on macOS, apt/dnf/pacman on Linux; the user may see a permission prompt);
 - downloads HyperFrames (the renderer) and the tool skills from their original authors' repositories, at reviewed commits;
 - adds a short marked block to `~/.claude/CLAUDE.md` and two keys to `~/.claude/settings.json` (the HyperFrames version
