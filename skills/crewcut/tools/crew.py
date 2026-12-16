@@ -241,9 +241,30 @@ def npm_cache_dirs() -> list[Path]:
     return out
 
 
+_NPM_CACHE: list = []
+
+
+def npm_configured_cache() -> Path | None:
+    """The cache folder npm itself reports (a custom .npmrc cache, CI runners). Asked once per run."""
+    if not _NPM_CACHE:
+        found = None
+        npm = shutil.which("npm")
+        if npm:
+            rc, out = _run([npm, "config", "get", "cache"], timeout=30)
+            lines = [x.strip() for x in out.splitlines() if x.strip()] if rc == 0 else []
+            if lines and not lines[-1].lower().startswith(("npm ", "undefined", "null")):
+                found = Path(lines[-1])
+        _NPM_CACHE.append(found)
+    return _NPM_CACHE[0]
+
+
 def hf_cached() -> Path | None:
     """The hyperframes package folder for the pinned HF_VERSION in the npx cache, or None."""
-    for base in npm_cache_dirs():
+    return _hf_in(npm_cache_dirs()) or _hf_in([c for c in [npm_configured_cache()] if c and c not in npm_cache_dirs()])
+
+
+def _hf_in(bases: list[Path]) -> Path | None:
+    for base in bases:
         npx_dir = base / "_npx"
         if not npx_dir.is_dir():
             continue

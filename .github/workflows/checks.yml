@@ -70,6 +70,11 @@ jobs:
       - name: Install into a test profile
         shell: bash
         run: python install.py --profile "$RUNNER_TEMP/profile" --skills core
+      - name: HyperFrames is ready to render
+        shell: bash
+        run: |
+          python install.py --profile "$RUNNER_TEMP/profile" --check | tee "$RUNNER_TEMP/check.txt"
+          grep -q "^OK  hyperframes" "$RUNNER_TEMP/check.txt"
       - name: Smoke test (setup, doctor, project, studio, review)
         shell: bash
         run: python scripts/smoke_test.py --profile "$RUNNER_TEMP/profile"
